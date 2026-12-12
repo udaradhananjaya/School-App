@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ title }} · {% translate "School Assessment" %}{% endblock %}
+{% block content %}
+<a href="{{ back_url }}">{% translate "Back" %}</a>
+<h1>{{ title }}</h1>
+{% if note %}<p class="muted">{{ note }}</p>{% endif %}
+{% if request.resolver_match.url_name == "profile" %}<p><a href="{% url 'password_change' %}">{% translate "Change password" %}</a></p>{% endif %}
+{% if saved %}<p class="saved" role="status">{% translate "Changes saved." %}</p>{% endif %}
+{% if read_only %}<p>{% translate "This enrolment is withdrawn." %}</p>{% endif %}
+<form class="panel editor" method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  {% if not read_only %}<button>{% translate "Save changes" %}</button>{% endif %}
+</form>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate "Dashboard" %}</h1>
+<dl class="metrics">
+  <div><dt>{% translate "Classes" %}</dt><dd><a href="{% url 'classes' %}">{{ class_count }}</a></dd></div>
+  <div><dt>{% translate "Subject offerings" %}</dt><dd><a href="{% url 'subjects' %}">{{ offering_count }}</a></dd></div>
+  <div><dt>{% translate "Activity drafts" %}</dt><dd>{{ draft_count }}</dd></div>
+</dl>
+<h2>{% translate "Your classes" %}</h2>
+{% get_current_language as language %}
+{% for school_class, offerings in class_groups %}
+  <section class="panel">
+    <p class="eyebrow">{{ school_class.year.label }} · {% if language == "si" %}{{ school_class.medium.name_si }}{% else %}{{ school_class.medium.name_en }}{% endif %}</p>
+    <h3><a href="{% url 'class-detail' school_class.id %}">{{ school_class.label }}</a></h3>
+    <ul class="items">{% for offering in offerings %}
+      <li><a href="{% url 'offering' offering.id %}">{% if language == "si" %}{{ offering.subject.name_si }}{% else %}{{ offering.subject.name_en }}{% endif %}<span aria-hidden="true">→</span></a></li>
+    {% empty %}<li>{% translate "No subject offerings yet." %}</li>{% endfor %}</ul>
+  </section>
+{% empty %}
+  <p>{% translate "No class subjects are available to this account." %}</p>
+{% endfor %}
+{% endblock %}

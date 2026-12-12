@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<section class="panel login">
+  <h1>{% translate "Staff sign in" %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p><label for="{{ form.username.id_for_label }}">{% translate "Login ID" %}</label>
+      {{ form.username }}{{ form.username.errors }}</p>
+    <p><label for="{{ form.password.id_for_label }}">{% translate "Password" %}</label>
+      {{ form.password }}{{ form.password.errors }}</p>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button>{% translate "Sign in" %}</button>
+  </form>
+</section>
+{% endblock %}

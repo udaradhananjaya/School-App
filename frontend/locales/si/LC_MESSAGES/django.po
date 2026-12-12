@@ -1,0 +1,453 @@
+msgid ""
+msgstr ""
+"Language: si\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "School Assessment"
+msgstr "පාසල් ඇගයීම්"
+
+msgid "Skip to content"
+msgstr "අන්තර්ගතයට යන්න"
+
+msgid "Sign out"
+msgstr "ඉවත් වන්න"
+
+msgid "Synthetic data only · Not for school records"
+msgstr "කෘත්‍රිම දත්ත පමණි · පාසල් වාර්තා සඳහා නොවේ"
+
+msgid "Staff sign in"
+msgstr "කාර්ය මණ්ඩල පිවිසුම"
+
+msgid "Login ID"
+msgstr "පිවිසුම් හැඳුනුම"
+
+msgid "Password"
+msgstr "මුරපදය"
+
+msgid "Sign in"
+msgstr "පිවිසෙන්න"
+
+msgid "Classes"
+msgstr "පන්ති"
+
+msgid "No class subjects are available to this account."
+msgstr "මෙම ගිණුමට පන්ති විෂයයන් නොමැත."
+
+msgid "Subject roster"
+msgstr "විෂයයට ලියාපදිංචි සිසුන්"
+
+msgid "Activities"
+msgstr "ක්‍රියාකාරකම්"
+
+msgid "New synthetic activity"
+msgstr "නව ආදර්ශ ක්‍රියාකාරකම"
+
+msgid "No activities yet."
+msgstr "තවම ක්‍රියාකාරකම් නොමැත."
+
+msgid "Back to subject"
+msgstr "විෂයයට ආපසු"
+
+msgid "Create draft"
+msgstr "කෙටුම්පත සාදන්න"
+
+msgid "Draft"
+msgstr "කෙටුම්පත"
+
+msgid "Term %(number)s"
+msgstr "වාරය %(number)s"
+
+msgid "Term"
+msgstr "වාරය"
+
+msgid "Maximum score"
+msgstr "උපරිම ලකුණ"
+
+msgid "Draft saved."
+msgstr "කෙටුම්පත සුරැකිණි."
+
+msgid "Unsaved changes"
+msgstr "සුරැකී නැති වෙනස්කම්"
+
+msgid "Reload saved draft"
+msgstr "සුරැකි කෙටුම්පත නැවත පූරණය කරන්න"
+
+msgid "Group scores are not assigned to students. Membership is locked once a group is scored."
+msgstr "කණ්ඩායම් ලකුණු සිසුන්ට වෙන් නොකෙරේ. ලකුණු සටහන් කළ පසු කණ්ඩායමේ සාමාජිකත්වය වෙනස් කළ නොහැක."
+
+msgid "Save the draft to add the group to the choices below."
+msgstr "පහත තේරීම්වලට කණ්ඩායම එක් කිරීමට කෙටුම්පත සුරකින්න."
+
+msgid "Group membership"
+msgstr "කණ්ඩායම් සාමාජිකත්වය"
+
+msgid "No eligible students."
+msgstr "සුදුසු සිසුන් නොමැත."
+
+msgid "Marks entry"
+msgstr "ලකුණු ඇතුළත් කිරීම"
+
+msgid "Group"
+msgstr "කණ්ඩායම"
+
+msgid "Student"
+msgstr "සිසුවා"
+
+msgid "Score"
+msgstr "ලකුණ"
+
+msgid "Status"
+msgstr "තත්ත්වය"
+
+msgid "Add a group to start entering group scores."
+msgstr "කණ්ඩායම් ලකුණු ඇතුළත් කිරීමට කණ්ඩායමක් එක් කරන්න."
+
+msgid "Save draft"
+msgstr "කෙටුම්පත සුරකින්න"
+
+msgid "Provisional activity summary"
+msgstr "ක්‍රියාකාරකමේ තාවකාලික සාරාංශය"
+
+msgid "Download Excel"
+msgstr "Excel ගොනුව බාගන්න"
+
+msgid "%(recorded)s of %(total)s recorded · %(scored)s scored"
+msgstr "%(total)s න් %(recorded)s ක් සටහන් කර ඇත · %(scored)s කට ලකුණු ඇත"
+
+msgid "Mean of scored rows"
+msgstr "ලකුණු සහිත පේළිවල සාමාන්‍යය"
+
+msgid "View saved results"
+msgstr "සුරැකි ප්‍රතිඵල බලන්න"
+
+msgid "Percentage"
+msgstr "ප්‍රතිශතය"
+
+msgid "Formative"
+msgstr "සංවර්ධනාත්මක"
+
+msgid "Summative"
+msgstr "සමාප්ති"
+
+msgid "Individual"
+msgstr "තනි"
+
+msgid "Missing"
+msgstr "සටහන් කර නැත"
+
+msgid "Scored"
+msgstr "ලකුණු ඇත"
+
+msgid "Absent"
+msgstr "නොපැමිණි"
+
+msgid "Exempt"
+msgstr "නිදහස් කර ඇත"
+
+msgid "Not applicable"
+msgstr "අදාළ නොවේ"
+
+msgid "Activity title"
+msgstr "ක්‍රියාකාරකමේ නම"
+
+msgid "Example criterion"
+msgstr "උදාහරණ නිර්ණායකය"
+
+msgid "Category"
+msgstr "ප්‍රවර්ගය"
+
+msgid "Mode"
+msgstr "ආකාරය"
+
+msgid "Add a group"
+msgstr "කණ්ඩායමක් එක් කරන්න"
+
+msgid "Unassigned"
+msgstr "වෙන් කර නැත"
+
+msgid "%(row)s status"
+msgstr "%(row)s තත්ත්වය"
+
+msgid "%(row)s score"
+msgstr "%(row)s ලකුණ"
+
+msgid "Choose a term in this academic year."
+msgstr "මෙම අධ්‍යයන වර්ෂයේ වාරයක් තෝරන්න."
+
+msgid "Maximum score must be positive."
+msgstr "උපරිම ලකුණ ශූන්‍යයට වැඩි විය යුතුය."
+
+msgid "An activity with this title already exists in this term."
+msgstr "මෙම වාරයේ මෙම නමින් ක්‍රියාකාරකමක් දැනටමත් ඇත."
+
+msgid "Choose a valid mark status."
+msgstr "වලංගු ලකුණු තත්ත්වයක් තෝරන්න."
+
+msgid "Enter a score or choose another status."
+msgstr "ලකුණක් ඇතුළත් කරන්න හෝ වෙනත් තත්ත්වයක් තෝරන්න."
+
+msgid "Score must be between zero and the activity maximum."
+msgstr "ලකුණ ශූන්‍යය සහ ක්‍රියාකාරකමේ උපරිමය අතර විය යුතුය."
+
+msgid "Clear the score when using a non-scored status."
+msgstr "ලකුණු නොමැති තත්ත්වයක් තෝරන විට ලකුණ ඉවත් කරන්න."
+
+msgid "The membership list does not match this activity."
+msgstr "සාමාජික ලැයිස්තුව මෙම ක්‍රියාකාරකමට නොගැළපේ."
+
+msgid "Choose a group from this activity."
+msgstr "මෙම ක්‍රියාකාරකමට අයත් කණ්ඩායමක් තෝරන්න."
+
+msgid "Membership of a group that has been scored cannot change."
+msgstr "ලකුණු සහිත කණ්ඩායමක සාමාජිකත්වය වෙනස් කළ නොහැක."
+
+msgid "Assign at least one student to each group being scored."
+msgstr "ලකුණු ලබා දෙන සෑම කණ්ඩායමකටම අවම වශයෙන් එක් සිසුවකු පවරන්න."
+
+msgid "A group with this name already exists."
+msgstr "මෙම නමින් කණ්ඩායමක් දැනටමත් ඇත."
+
+msgid "The mark rows do not match this activity."
+msgstr "ලකුණු පේළි මෙම ක්‍රියාකාරකමට නොගැළපේ."
+
+msgid "The posted rows do not match this activity."
+msgstr "යැවූ පේළි මෙම ක්‍රියාකාරකමට නොගැළපේ."
+
+msgid "Only group activities can have groups."
+msgstr "කණ්ඩායම් එක් කළ හැක්කේ කණ්ඩායම් ක්‍රියාකාරකම්වලට පමණි."
+
+msgid "The draft changed or is being saved elsewhere. Reload before saving again."
+msgstr "කෙටුම්පත වෙනස් වී ඇත හෝ වෙනත් තැනක සුරකිමින් පවතී. නැවත සුරැකීමට පෙර එය නැවත පූරණය කරන්න."
+
+msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
+msgstr "නිවැරදි පිවිසුම් හැඳුනුම සහ මුරපදය ඇතුළත් කරන්න. අකුරු විශාලත්වය සැලකිල්ලට ගන්න (%(username)s)."
+
+msgid "This account is inactive."
+msgstr "මෙම ගිණුම අක්‍රියයි."
+
+msgid "This field is required."
+msgstr "මෙම ක්ෂේත්‍රය අනිවාර්යයි."
+
+msgid "Enter a number."
+msgstr "අංකයක් ඇතුළත් කරන්න."
+
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr "මෙම අගය %(limit_value)s ට අඩු හෝ සමාන විය යුතුය."
+
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr "මෙම අගය %(limit_value)s ට වැඩි හෝ සමාන විය යුතුය."
+
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr "වලංගු තේරීමක් කරන්න. %(value)s ලබා ගත හැකි තේරීමක් නොවේ."
+
+msgid "Dashboard"
+msgstr "මුල් පුවරුව"
+
+msgid "Subject offerings"
+msgstr "පන්තියේ විෂයයන්"
+
+msgid "Activity drafts"
+msgstr "ක්‍රියාකාරකම් කෙටුම්පත්"
+
+msgid "Your classes"
+msgstr "ඔබේ පන්ති"
+
+msgid "No subject offerings yet."
+msgstr "තවම පන්ති විෂයයන් නොමැත."
+
+msgid "Use light theme"
+msgstr "ආලෝක තේමාව භාවිත කරන්න"
+
+msgid "Use dark theme"
+msgstr "අඳුරු තේමාව භාවිත කරන්න"
+
+msgid "Use system theme"
+msgstr "පද්ධති තේමාව භාවිත කරන්න"
+
+msgid "Edit profile"
+msgstr "පැතිකඩ සංස්කරණය"
+
+msgid "Back to class"
+msgstr "පන්තියට ආපසු"
+
+msgid "Main navigation"
+msgstr "ප්‍රධාන සංචාලනය"
+
+msgid "Subjects"
+msgstr "විෂයයන්"
+
+msgid "Students"
+msgstr "සිසුන්"
+
+msgid "Users"
+msgstr "පරිශීලකයන්"
+
+msgid "Back"
+msgstr "ආපසු"
+
+msgid "Change password"
+msgstr "මුරපදය වෙනස් කරන්න"
+
+msgid "Changes saved."
+msgstr "වෙනස්කම් සුරැකිණි."
+
+msgid "This enrolment is withdrawn."
+msgstr "මෙම ලියාපදිංචිය ඉවත් කර ඇත."
+
+msgid "Save changes"
+msgstr "වෙනස්කම් සුරකින්න"
+
+msgid "Password changed"
+msgstr "මුරපදය වෙනස් කරන ලදී"
+
+msgid "Add class"
+msgstr "පන්තියක් එක් කරන්න"
+
+msgid "No classes available."
+msgstr "පන්ති නොමැත."
+
+msgid "Edit class"
+msgstr "පන්තිය සංස්කරණය"
+
+msgid "Add synthetic student"
+msgstr "ආදර්ශ සිසුවකු එක් කරන්න"
+
+msgid "Subject catalogue"
+msgstr "විෂය නාමාවලිය"
+
+msgid "Add subject"
+msgstr "විෂයයක් එක් කරන්න"
+
+msgid "No subjects in the catalogue."
+msgstr "නාමාවලියේ විෂය නොමැත."
+
+msgid "Search by synthetic ID"
+msgstr "ආදර්ශ හැඳුනුමෙන් සොයන්න"
+
+msgid "Search"
+msgstr "සොයන්න"
+
+msgid "Add student"
+msgstr "සිසුවකු එක් කරන්න"
+
+msgid "Class"
+msgstr "පන්තිය"
+
+msgid "Active"
+msgstr "සක්‍රිය"
+
+msgid "Withdrawn"
+msgstr "ඉවත් කර ඇත"
+
+msgid "No matching students."
+msgstr "ගැළපෙන සිසුන් නොමැත."
+
+msgid "Add staff user"
+msgstr "කාර්ය මණ්ඩල ගිණුමක් එක් කරන්න"
+
+msgid "Access"
+msgstr "ප්‍රවේශය"
+
+msgid "Inactive"
+msgstr "අක්‍රිය"
+
+msgid "Manage staff access"
+msgstr "කාර්ය මණ්ඩල ප්‍රවේශය කළමනාකරණය"
+
+msgid "Protected account"
+msgstr "ආරක්ෂිත ගිණුම"
+
+msgid "First name"
+msgstr "මුල් නම"
+
+msgid "Last name"
+msgstr "වාසගම"
+
+msgid "Primary class assignments"
+msgstr "පන්ති භාර පැවරුම්"
+
+msgid "Subject teaching assignments"
+msgstr "විෂය ඉගැන්වීමේ පැවරුම්"
+
+msgid "Account can sign in"
+msgstr "ගිණුමෙන් පිවිසිය හැක"
+
+msgid "Subject code"
+msgstr "විෂය කේතය"
+
+msgid "English name"
+msgstr "ඉංග්‍රීසි නාමය"
+
+msgid "Sinhala name"
+msgstr "සිංහල නාමය"
+
+msgid "This subject code already exists at this school."
+msgstr "මෙම විෂය කේතය පාසලේ දැනටමත් ඇත."
+
+msgid "Academic year"
+msgstr "අධ්‍යයන වර්ෂය"
+
+msgid "Grade"
+msgstr "ශ්‍රේණිය"
+
+msgid "Section"
+msgstr "අංශය"
+
+msgid "Teaching medium"
+msgstr "ඉගැන්වීමේ මාධ්‍යය"
+
+msgid "Add subject offerings"
+msgstr "පන්ති විෂයයන් එක් කරන්න"
+
+msgid "Existing offerings are kept to preserve enrolments and marks."
+msgstr "ලියාපදිංචි කිරීම් සහ ලකුණු රැකීමට දැනට ඇති පන්ති විෂයයන් තබා ගැනේ."
+
+msgid "Synthetic student ID"
+msgstr "ආදර්ශ සිසු හැඳුනුම"
+
+msgid "Use an ID such as DEMO-041. Do not enter a real name or school index number."
+msgstr "DEMO-041 වැනි හැඳුනුමක් භාවිත කරන්න. සැබෑ නමක් හෝ පාසල් අංකයක් ඇතුළත් නොකරන්න."
+
+msgid "Subject enrolments"
+msgstr "විෂය ලියාපදිංචි කිරීම්"
+
+msgid "Withdraw from this class"
+msgstr "මෙම පන්තියෙන් ඉවත් කරන්න"
+
+msgid "Keeps the enrolment and historical marks. This screen cannot restore it."
+msgstr "ලියාපදිංචිය සහ පෙර ලකුණු තබා ගැනේ. මෙහිදී නැවත සක්‍රිය කළ නොහැක."
+
+msgid "This student ID is already registered at this school."
+msgstr "මෙම සිසු හැඳුනුම පාසලේ දැනටමත් ලියාපදිංචි කර ඇත."
+
+msgid "This enrolment is already withdrawn."
+msgstr "මෙම ලියාපදිංචිය දැනටමත් ඉවත් කර ඇත."
+
+msgid "A selected class already has a primary teacher."
+msgstr "තෝරාගත් පන්තියකට දැනටමත් පන්ති භාර ගුරුවරයකු ඇත."
+
+msgid "That record conflicts with an existing record. Reload and try again."
+msgstr "මෙම සටහන දැනට ඇති සටහනක් සමඟ ගැටේ. නැවත පූරණය කර උත්සාහ කරන්න."
+
+msgid "Edit subject"
+msgstr "විෂයය සංස්කරණය"
+
+msgid "Edit student enrolment"
+msgstr "සිසු ලියාපදිංචිය සංස්කරණය"
+
+msgid "Password confirmation"
+msgstr "මුරපදය තහවුරු කරන්න"
+
+msgid "Old password"
+msgstr "පෙර මුරපදය"
+
+msgid "New password"
+msgstr "නව මුරපදය"
+
+msgid "New password confirmation"
+msgstr "නව මුරපදය තහවුරු කරන්න"
+
+msgid "Enter the same password as before, for verification."
+msgstr "තහවුරු කිරීම සඳහා එම මුරපදය නැවත ඇතුළත් කරන්න."

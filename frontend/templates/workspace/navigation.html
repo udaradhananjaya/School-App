@@ -1,0 +1,12 @@
+{% load i18n %}
+{% with route=request.resolver_match.url_name %}
+<aside class="sidebar">
+  <nav aria-label="{% translate 'Main navigation' %}">
+    <a href="{% url 'dashboard' %}" {% if route == "dashboard" %}aria-current="page"{% endif %}>{% translate "Dashboard" %}</a>
+    <a href="{% url 'classes' %}" {% if route == "classes" or route == "class-detail" or route == "class-edit" or route == "class-create" or route == "offering" %}aria-current="page"{% endif %}>{% translate "Classes" %}</a>
+    <a href="{% url 'subjects' %}" {% if route == "subjects" or route == "subject-edit" or route == "subject-create" %}aria-current="page"{% endif %}>{% translate "Subjects" %}</a>
+    {% if show_student_management %}<a href="{% url 'students' %}" {% if route == "students" or route == "student-edit" or route == "student-create" %}aria-current="page"{% endif %}>{% translate "Students" %}</a>{% endif %}
+    {% if show_user_management %}<a href="{% url 'users' %}" {% if route == "users" or route == "user-edit" or route == "user-create" %}aria-current="page"{% endif %}>{% translate "Users" %}</a>{% endif %}
+  </nav>
+</aside>
+{% endwith %}

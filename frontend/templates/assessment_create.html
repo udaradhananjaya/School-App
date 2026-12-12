@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<a href="{% url 'offering' offering.id %}">{% translate "Back to subject" %}</a>
+<h1>{% translate "New synthetic activity" %}</h1>
+<form class="panel editor" method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button>{% translate "Create draft" %}</button>
+</form>
+{% endblock %}

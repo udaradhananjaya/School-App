@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load i18n l10n %}
+{% block content %}
+<a href="{% url 'offering' assessment.offering_id %}">{% translate "Back to subject" %}</a>
+<h1>{{ assessment.title }}</h1>
+<p class="muted">{% translate "Draft" %} · {% blocktranslate with number=assessment.term.number %}Term {{ number }}{% endblocktranslate %} · {{ assessment.get_category_display }} · {{ assessment.get_mode_display }}</p>
+<p>{{ assessment.criterion }} · {% translate "Maximum score" %}: <strong>{{ assessment.maximum|floatformat:"-4" }}</strong></p>
+{% if saved %}<p class="saved" role="status">{% translate "Draft saved." %}</p>{% endif %}
+
+{% if can_write %}
+<form method="post" class="panel" data-marks
+      data-unsaved-message="{% translate 'Unsaved changes' %}">
+  {% csrf_token %}
+  {{ form.revision }}
+  {{ form.revision.errors }}
+  <div role="alert">{{ form.non_field_errors }}</div>
+  {% if conflict %}<p><a href="{% url 'assessment' assessment.pk %}">{% translate "Reload saved draft" %}</a></p>{% endif %}
+  {% if assessment.mode == "group" %}
+    <p>{% translate "Group scores are not assigned to students. Membership is locked once a group is scored." %}</p>
+    <p>{{ form.group_name.label_tag }} {{ form.group_name }}{{ form.group_name.errors }}
+      <small>{% translate "Save the draft to add the group to the choices below." %}</small></p>
+    <details {% if not form.mark_rows or form.errors %}open{% endif %}>
+      <summary>{% translate "Group membership" %}</summary>
+      <div class="members">
+        {% for row, field in form.member_rows %}
+          <div>{{ field.label_tag }} {{ field }}{{ field.errors }}</div>
+        {% empty %}<p>{% translate "No eligible students." %}</p>{% endfor %}
+      </div>
+    </details>
+  {% endif %}
+  <h2>{% translate "Marks entry" %}</h2>
+  {% if form.mark_rows %}
+  <div class="table-scroll">
+  <table>
+    <thead><tr>
+      <th scope="col">{% if assessment.mode == "group" %}{% translate "Group" %}{% else %}{% translate "Student" %}{% endif %}</th>
+      <th scope="col">{% translate "Score" %}</th><th scope="col">{% translate "Status" %}</th>
+    </tr></thead>
+    <tbody>
+    {% for row, label, score, status in form.mark_rows %}<tr>
+      <th scope="row">{{ label }}</th>
+      <td><label class="sr-only" for="{{ score.id_for_label }}">{{ score.label }}</label>{{ score }}{{ score.errors }}</td>
+      <td><label class="sr-only" for="{{ status.id_for_label }}">{{ status.label }}</label>{{ status }}{{ status.errors }}</td>
+    </tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+    <p>{% if assessment.mode == "group" %}{% translate "Add a group to start entering group scores." %}{% else %}{% translate "No eligible students." %}{% endif %}</p>
+  {% endif %}
+  <div class="save-bar">
+    <button {% if conflict %}disabled{% endif %}>{% translate "Save draft" %}</button>
+    <span data-save-status aria-live="polite"></span>
+  </div>
+</form>
+{% endif %}
+
+<section class="panel">
+  <div class="summary-header">
+    <h2>{% translate "Provisional activity summary" %}</h2>
+    <a href="{% url 'assessment-export' assessment.pk %}">{% translate "Download Excel" %}</a>
+  </div>
+  <p>
+    {% blocktranslate with recorded=report.recorded_count total=report.rows|length scored=report.scored_count %}{{ recorded }} of {{ total }} recorded · {{ scored }} scored{% endblocktranslate %}
+    · {% translate "Mean of scored rows" %}:
+    {% if report.mean != None %}<strong>{{ report.mean|floatformat:2 }}%</strong>{% else %}—{% endif %}
+  </p>
+  {% if report.rows %}
+  <details>
+    <summary>{% translate "View saved results" %}</summary>
+    <div class="table-scroll">
+    <table>
+      <thead><tr>
+        <th scope="col">{% if assessment.mode == "group" %}{% translate "Group" %}{% else %}{% translate "Student" %}{% endif %}</th>
+        <th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Score" %}</th><th scope="col">{% translate "Percentage" %}</th>
+      </tr></thead>
+      <tbody>{% for row in report.rows %}<tr>
+        <th scope="row">{{ row.label }}</th><td>{{ row.status }}</td>
+        <td>{% if row.score != None %}{{ row.score|floatformat:"-4" }}{% else %}—{% endif %}</td>
+        <td>{% if row.percentage != None %}{{ row.percentage|floatformat:2 }}%{% else %}—{% endif %}</td>
+      </tr>{% endfor %}</tbody>
+    </table>
+    </div>
+  </details>
+  {% endif %}
+</section>
+{% endblock %}

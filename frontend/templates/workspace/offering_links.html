@@ -1,0 +1,8 @@
+{% load i18n %}
+{% get_current_language as language %}
+<ul class="items">{% for offering in offerings %}
+  <li><a href="{% url 'offering' offering.id %}">
+    {% if language == "si" %}{{ offering.subject.name_si }}{% else %}{{ offering.subject.name_en }}{% endif %}
+    <span>{{ offering.school_class.label }} · {{ offering.school_class.year.label }}</span>
+  </a></li>
+{% empty %}<li>{% translate "No subject offerings yet." %}</li>{% endfor %}</ul>

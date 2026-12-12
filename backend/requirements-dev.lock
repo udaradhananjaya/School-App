@@ -1,0 +1,3 @@
+-r requirements.lock
+Babel==2.19.0
+ruff==0.17.7

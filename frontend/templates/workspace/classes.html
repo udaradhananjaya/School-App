@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate "Classes" %}</h1>
+<div class="actions">{% for school in schools %}
+  <a class="action" href="{% url 'class-create' school.id %}">{% translate "Add class" %}{% if schools|length > 1 %} · {{ school.name }}{% endif %}</a>
+{% endfor %}</div>
+<section class="panel">
+  <ul class="items">{% for row in classes %}
+    <li><a href="{% url 'class-detail' row.id %}"><strong>{{ row.label }}</strong><span>{{ row.year.label }} · {{ row.year.school.name }}</span></a></li>
+  {% empty %}<li>{% translate "No classes available." %}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

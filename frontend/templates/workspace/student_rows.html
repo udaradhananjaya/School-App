@@ -1,0 +1,11 @@
+{% load i18n %}
+<div class="table-scroll"><table>
+  <thead><tr><th scope="col">{% translate "Student" %}</th><th scope="col">{% translate "Class" %}</th><th scope="col">{% translate "Status" %}</th></tr></thead>
+  <tbody>{% for row in students %}
+    <tr>
+      <th scope="row"><a href="{% url 'student-edit' row.school_class_id row.id %}">{{ row.student.display_id }}</a></th>
+      <td><a href="{% url 'class-detail' row.school_class_id %}">{{ row.school_class.label }} · {{ row.school_class.year.label }}</a></td>
+      <td>{% if row.active %}{% translate "Active" %}{% else %}{% translate "Withdrawn" %}{% endif %}</td>
+    </tr>
+  {% empty %}<tr><td colspan="3">{% translate "No matching students." %}</td></tr>{% endfor %}</tbody>
+</table></div>

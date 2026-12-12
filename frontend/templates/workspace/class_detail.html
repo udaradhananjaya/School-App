@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+{% get_current_language as language %}
+<a href="{% url 'classes' %}">{% translate "Classes" %}</a>
+<h1>{{ school_class.label }}</h1>
+<p class="muted">{{ school_class.year.label }} · {% if language == "si" %}{{ school_class.medium.name_si }}{% else %}{{ school_class.medium.name_en }}{% endif %}</p>
+{% if can_edit %}<p><a class="action" href="{% url 'class-edit' school_class.year.school_id school_class.id %}">{% translate "Edit class" %}</a></p>{% endif %}
+<section class="panel">
+  <h2>{% translate "Subject offerings" %}</h2>
+  {% include "workspace/offering_links.html" %}
+</section>
+{% if can_roster %}
+  <section class="panel">
+    <div class="summary-header">
+      <h2>{% translate "Students" %}</h2>
+      <a href="{% url 'student-create' school_class.id %}">{% translate "Add synthetic student" %}</a>
+    </div>
+    {% include "workspace/student_rows.html" %}
+  </section>
+{% endif %}
+{% endblock %}

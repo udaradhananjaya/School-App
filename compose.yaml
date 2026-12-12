@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17.10
+    environment:
+      POSTGRES_DB: school_demo
+      POSTGRES_USER: school_demo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in your shell}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - school_demo_pg:/var/lib/postgresql/data
+volumes:
+  school_demo_pg:

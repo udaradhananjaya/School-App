@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate "Users" %}</h1>
+{% for school, rows in groups %}
+<section class="panel">
+  <div class="summary-header">
+    <h2>{{ school.name }}</h2>
+    <a href="{% url 'user-create' school.id %}">{% translate "Add staff user" %}</a>
+  </div>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">{% translate "Login ID" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Access" %}</th></tr></thead>
+    <tbody>{% for row, editable in rows %}
+      <tr><th scope="row">{{ row.get_username }}</th>
+        <td>{% if row.is_active %}{% translate "Active" %}{% else %}{% translate "Inactive" %}{% endif %}</td>
+        <td>{% if editable %}<a href="{% url 'user-edit' school.id row.id %}">{% translate "Manage staff access" %}</a>
+            {% else %}{% translate "Protected account" %}{% endif %}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+{% endfor %}
+{% endblock %}

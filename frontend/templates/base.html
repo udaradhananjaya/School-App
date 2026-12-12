@@ -1,0 +1,55 @@
+{% load i18n static %}
+{% get_current_language as language %}
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "School Assessment" %}{% endblock %}</title>
+  <script src="{% static 'theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'school.css' %}">
+  <script src="{% static 'marks.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">{% translate "Skip to content" %}</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="{% url 'dashboard' %}">{% translate "School Assessment" %}</a>
+      <div class="actions">
+        <button class="quiet theme-toggle" type="button" data-theme-toggle hidden
+                data-light="{% translate 'Use light theme' %}"
+                data-dark="{% translate 'Use dark theme' %}"
+                data-system="{% translate 'Use system theme' %}">
+          <span aria-hidden="true">◐</span> <span data-theme-label></span>
+        </button>
+        <form method="post" action="{% url 'set_language' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          {% if language == "si" %}
+            <button class="quiet" name="language" value="en" lang="en">English</button>
+          {% else %}
+            <button class="quiet" name="language" value="si" lang="si">සිංහල</button>
+          {% endif %}
+        </form>
+        {% if user.is_authenticated %}
+          <a class="profile-link" href="{% url 'profile' %}" aria-label="{% translate 'Edit profile' %}" title="{% translate 'Edit profile' %}">
+            <span aria-hidden="true">{{ user.get_username|first|upper }}</span>
+          </a>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+            <button class="quiet">{% translate "Sign out" %}</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <div class="{% if user.is_authenticated %}workspace{% else %}wrap{% endif %}">
+  {% if user.is_authenticated %}
+    {% include "workspace/navigation.html" %}
+  {% endif %}
+  <main id="main">
+    <p class="demo">{% translate "Synthetic data only · Not for school records" %}</p>
+    {% block content %}{% endblock %}
+  </main>
+  </div>
+</body>
+</html>
