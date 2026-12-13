@@ -21,4 +21,4 @@ Dates are planning estimates, not approval or delivery commitments. [AGENTS.md](
 - Catch a stale revision and audit successful mutations; render and export the same provisional values.
 - Reproduce the demo from migrations and an idempotent seed. Demonstrate to the product owner once available and collect approval evidence separately.
 
-The prototype now includes the staff dashboard, profile, and synthetic management screens. Rehearse them with the seeded principal and teachers during the pilot. Transfers, delegated account management, and production privacy approvals are still open.
+The prototype now includes the staff dashboard, profile, and synthetic management screens, including same-grade transfers by a principal. Rehearse them with the seeded principal and teachers during the pilot. Production transfer approval, delegated account management, and privacy approvals are still open.

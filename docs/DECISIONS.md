@@ -10,6 +10,7 @@ No school approvals are inferred. Record approvals with authority, date, source 
 - **T-04:** Prototype writes require active assignment to the subject offering, even for principals and class teachers. No staff delegation, publishing or review endpoints are enabled.
 - **T-05:** No separate paid, cloud, telemetry, CDN or messaging services. Commit/push requires developer direction.
 - **T-06:** Prototype management uses the existing school-scoped principal role. Primary class teachers can manage synthetic students in their own class; subject-only teachers keep the minimal offering roster. Protect technical and principal accounts, and do not allow school admins to change the global active flag of an account with access to another school.
+- **T-07:** Adapt the MIT-licensed TailAdmin HTML community patterns for the Django shell. Build CSS locally with the locked Tailwind CLI; keep account palettes, Sinhala/English, Django routes and progressive enhancement. No Alpine, React, CDN, or second runtime server is needed.
 
 ## School decisions still open
 

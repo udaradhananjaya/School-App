@@ -5,8 +5,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "School Assessment"
-msgstr "පාසල් ඇගයීම්"
+msgid "School Management System"
+msgstr "පාසල් කළමනාකරණ පද්ධතිය"
 
 msgid "Skip to content"
 msgstr "අන්තර්ගතයට යන්න"
@@ -451,3 +451,529 @@ msgstr "නව මුරපදය තහවුරු කරන්න"
 
 msgid "Enter the same password as before, for verification."
 msgstr "තහවුරු කිරීම සඳහා එම මුරපදය නැවත ඇතුළත් කරන්න."
+
+msgid "Require a password change at first sign-in"
+msgstr "පළමු පිවිසුමේදී මුරපදය වෙනස් කිරීම අනිවාර්ය කරන්න"
+
+msgid "Choose a password different from your temporary password."
+msgstr "තාවකාලික මුරපදයට වඩා වෙනස් මුරපදයක් තෝරන්න."
+
+msgid "Change your temporary password before continuing."
+msgstr "ඉදිරියට යාමට පෙර ඔබේ තාවකාලික මුරපදය වෙනස් කරන්න."
+
+msgid "Transferred"
+msgstr "මාරු කර ඇත"
+
+msgid "All classes"
+msgstr "සියලු පන්ති"
+
+msgid "All years"
+msgstr "සියලු වර්ෂ"
+
+msgid "All statuses"
+msgstr "සියලු තත්ත්ව"
+
+msgid "Clear filters"
+msgstr "පෙරහන් ඉවත් කරන්න"
+
+msgid "Destination class"
+msgstr "ගමනාන්ත පන්තිය"
+
+msgid "Transfer student"
+msgstr "සිසුවා මාරු කරන්න"
+
+msgid "Class enrolment history"
+msgstr "පන්ති ලියාපදිංචි ඉතිහාසය"
+
+msgid "This student transferred to another class."
+msgstr "මෙම සිසුවා වෙනත් පන්තියකට මාරු කර ඇත."
+
+msgid "Shared subject enrolments carry over. Previous marks stay with the original class."
+msgstr "පොදු විෂය ලියාපදිංචි කිරීම් මාරු වේ. පෙර ලකුණු මුල් පන්තියේ පවතී."
+
+msgid "Select only subjects offered by the chosen class."
+msgstr "තෝරාගත් පන්තියේ විෂයයන් පමණක් තෝරන්න."
+
+msgid "Only an active enrolment can be transferred."
+msgstr "සක්‍රිය ලියාපදිංචියක් පමණක් මාරු කළ හැක."
+
+msgid "This student already has another active enrolment this year."
+msgstr "මෙම සිසුවාට මේ වසරේ වෙනත් සක්‍රිය ලියාපදිංචියක් ඇත."
+
+msgid "Choose another class in the same school, grade and academic year."
+msgstr "එම පාසලේ, ශ්‍රේණියේ සහ අධ්‍යයන වර්ෂයේ වෙනත් පන්තියක් තෝරන්න."
+
+msgid "Activities in the original class"
+msgstr "මුල් පන්තියේ ක්‍රියාකාරකම්"
+
+msgid "Search by name or code"
+msgstr "නම හෝ කේතය අනුව සොයන්න"
+
+msgid "Availability"
+msgstr "පවතින තත්ත්වය"
+
+msgid "All subjects"
+msgstr "සියලු විෂයයන්"
+
+msgid "Offered"
+msgstr "පිරිනමනු ලැබේ"
+
+msgid "Not offered"
+msgstr "පිරිනමනු නොලැබේ"
+
+msgid "Subject"
+msgstr "විෂයය"
+
+msgid "Offered in"
+msgstr "පිරිනමන පන්ති"
+
+msgid "No matching subjects."
+msgstr "ගැළපෙන විෂයයන් නොමැත."
+
+msgid "Welcome, %(name)s!"
+msgstr "සාදරයෙන් පිළිගනිමු, %(name)s!"
+
+msgid "Review and save your profile before getting started. Use synthetic details in this demo."
+msgstr "ආරම්භ කිරීමට පෙර පැතිකඩ පරීක්ෂා කර සුරකින්න. මෙම ආදර්ශයට කෘත්‍රිම තොරතුරු භාවිත කරන්න."
+
+msgid "Address"
+msgstr "ලිපිනය"
+
+msgid "Phone number"
+msgstr "දුරකථන අංකය"
+
+msgid "Staff ID number"
+msgstr "කාර්ය මණ්ඩල හැඳුනුම් අංකය"
+
+msgid "Enter a valid phone number."
+msgstr "වලංගු දුරකථන අංකයක් ඇතුළත් කරන්න."
+
+msgid "Name"
+msgstr "නම"
+
+msgid "School"
+msgstr "පාසල"
+
+msgid "Search by name or login ID"
+msgstr "නම හෝ පිවිසුම් හැඳුනුම අනුව සොයන්න"
+
+msgid "All schools"
+msgstr "සියලු පාසල්"
+
+msgid "All accounts"
+msgstr "සියලු ගිණුම්"
+
+msgid "Manageable account"
+msgstr "කළමනාකරණය කළ හැකි ගිණුම"
+
+msgid "I confirm removing this staff account."
+msgstr "මෙම කාර්ය මණ්ඩල ගිණුම ඉවත් කිරීම තහවුරු කරමි."
+
+msgid "This account has history. It will be archived and won't be able to sign in."
+msgstr "මෙම ගිණුමට ඉතිහාසයක් ඇත. එය සංරක්ෂණය කරනු ලබන අතර නැවත පිවිසිය නොහැක."
+
+msgid "This unused account will be permanently deleted."
+msgstr "භාවිත නොකළ මෙම ගිණුම ස්ථිරව මකා දමනු ඇත."
+
+msgid "Delete staff user"
+msgstr "කාර්ය මණ්ඩල ගිණුම ඉවත් කරන්න"
+
+msgid "Staff account removed."
+msgstr "කාර්ය මණ්ඩල ගිණුම ඉවත් කරන ලදී."
+
+msgid "No matching users."
+msgstr "ගැළපෙන පරිශීලකයන් නොමැත."
+
+msgid "Staff profile"
+msgstr "කාර්ය මණ්ඩල පැතිකඩ"
+
+msgid "No primary class assignments."
+msgstr "පන්ති භාර පැවරුම් නොමැත."
+
+msgid "Search classes"
+msgstr "පන්ති සොයන්න"
+
+msgid "All teaching mediums"
+msgstr "සියලු ඉගැන්වීමේ මාධ්‍ය"
+
+msgid "All grades"
+msgstr "සියලු ශ්‍රේණි"
+
+msgid "Active students"
+msgstr "සක්‍රිය සිසුන්"
+
+msgid "No matching classes."
+msgstr "ගැළපෙන පන්ති නොමැත."
+
+msgid "Next score"
+msgstr "ඊළඟ ලකුණ"
+
+msgid "Target group"
+msgstr "ගමනාන්ත කණ්ඩායම"
+
+msgid "Choose a group"
+msgstr "කණ්ඩායමක් තෝරන්න"
+
+msgid "Assign selected students"
+msgstr "තෝරාගත් සිසුන් පවරන්න"
+
+msgid "Select %(student)s"
+msgstr "%(student)s තෝරන්න"
+
+msgid "Group assignments updated. Save the draft to keep them."
+msgstr "කණ්ඩායම් පැවරුම් යාවත්කාලීන විය. ඒවා තබා ගැනීමට කෙටුම්පත සුරකින්න."
+
+msgid "Select all eligible students"
+msgstr "සුදුසු සියලු සිසුන් තෝරන්න"
+
+msgid "Randomly assign selected"
+msgstr "තෝරාගත් සිසුන් අහඹු ලෙස පවරන්න"
+
+msgid "Settings"
+msgstr "සැකසුම්"
+
+msgid "Save settings"
+msgstr "සැකසුම් සුරකින්න"
+
+msgid "Theme"
+msgstr "තේමාව"
+
+msgid "Follow device"
+msgstr "උපාංගයේ තේමාව අනුගමනය කරන්න"
+
+msgid "Light"
+msgstr "ආලෝක"
+
+msgid "Dark"
+msgstr "අඳුරු"
+
+msgid "Accent color"
+msgstr "උද්දීපන වර්ණය"
+
+msgid "Theme default (green in light, red in dark)"
+msgstr "තේමාවේ පෙරනිමිය (ආලෝකයේ කොළ, අඳුරේ රතු)"
+
+msgid "Red"
+msgstr "රතු"
+
+msgid "Green"
+msgstr "කොළ"
+
+msgid "Blue"
+msgstr "නිල්"
+
+msgid "Purple"
+msgstr "දම්"
+
+msgid "Teal"
+msgstr "නිල් කොළ"
+
+msgid "Orange"
+msgstr "තැඹිලි"
+
+msgid "Pink"
+msgstr "රෝස"
+
+msgid "Indigo"
+msgstr "තද නිල්"
+
+msgid "Amber"
+msgstr "කහ තැඹිලි"
+
+msgid "Slate"
+msgstr "අළු නිල්"
+
+msgid "Activity log"
+msgstr "ක්‍රියාකාරකම් සටහන"
+
+msgid "Search actor, action, route or ID"
+msgstr "පරිශීලකයා, ක්‍රියාව, මාර්ගය හෝ හැඳුනුම අනුව සොයන්න"
+
+msgid "Event type"
+msgstr "සිදුවීම් වර්ගය"
+
+msgid "All events"
+msgstr "සියලු සිදුවීම්"
+
+msgid "Saved changes"
+msgstr "සුරැකි වෙනස්කම්"
+
+msgid "Application requests"
+msgstr "යෙදුම් ඉල්ලීම්"
+
+msgid "Sign-ins and sign-outs"
+msgstr "පිවිසීම් සහ පිටවීම්"
+
+msgid "HTTP result"
+msgstr "HTTP ප්‍රතිඵලය"
+
+msgid "All results"
+msgstr "සියලු ප්‍රතිඵල"
+
+msgid "Success"
+msgstr "සාර්ථකයි"
+
+msgid "Redirect"
+msgstr "යළි යොමු කිරීම"
+
+msgid "Error"
+msgstr "දෝෂය"
+
+msgid "From date"
+msgstr "ආරම්භක දිනය"
+
+msgid "To date"
+msgstr "අවසන් දිනය"
+
+msgid "The end date cannot be earlier than the start date."
+msgstr "අවසන් දිනය ආරම්භක දිනයට පෙර විය නොහැක."
+
+msgid "Application request"
+msgstr "යෙදුම් ඉල්ලීම"
+
+msgid "Sign-in"
+msgstr "පිවිසීම"
+
+msgid "Failed sign-in"
+msgstr "අසාර්ථක පිවිසීම"
+
+msgid "Sign-out"
+msgstr "පිටවීම"
+
+msgid "Time"
+msgstr "වේලාව"
+
+msgid "Actor"
+msgstr "ක්‍රියාකරු"
+
+msgid "Action"
+msgstr "ක්‍රියාව"
+
+msgid "Request"
+msgstr "ඉල්ලීම"
+
+msgid "Details"
+msgstr "විස්තර"
+
+msgid "View details"
+msgstr "විස්තර බලන්න"
+
+msgid "No matching events."
+msgstr "ගැළපෙන සිදුවීම් නොමැත."
+
+msgid "Log pages"
+msgstr "සටහන් පිටු"
+
+msgid "Previous"
+msgstr "පෙර"
+
+msgid "Page %(number)s of %(total)s"
+msgstr "පිටුව %(number)s / %(total)s"
+
+msgid "Next"
+msgstr "ඊළඟ"
+
+msgid "Workspace"
+msgstr "වැඩ අවකාශය"
+
+msgid "Administration"
+msgstr "පරිපාලනය"
+
+msgid "Search by name, action or ID"
+msgstr "නම, ක්‍රියාව හෝ හැඳුනුම අනුව සොයන්න"
+
+msgid "Outcome"
+msgstr "ප්‍රතිඵලය"
+
+msgid "Technical details"
+msgstr "තාක්ෂණික විස්තර"
+
+msgid "Record ID"
+msgstr "සටහන් හැඳුනුම"
+
+msgid "Class directory"
+msgstr "පන්ති නාමාවලිය"
+
+msgid "Class details"
+msgstr "පන්ති විස්තර"
+
+msgid "New class"
+msgstr "නව පන්තිය"
+
+msgid "Class editor"
+msgstr "පන්ති සංස්කරණය"
+
+msgid "New subject"
+msgstr "නව විෂයය"
+
+msgid "Subject editor"
+msgstr "විෂය සංස්කරණය"
+
+msgid "Class subject"
+msgstr "පන්තියේ විෂයය"
+
+msgid "Student directory"
+msgstr "සිසු නාමාවලිය"
+
+msgid "Student registration"
+msgstr "සිසු ලියාපදිංචිය"
+
+msgid "Student enrolment"
+msgstr "සිසු ලියාපදිංචිය"
+
+msgid "Student transfer"
+msgstr "සිසු මාරුව"
+
+msgid "Staff directory"
+msgstr "කාර්ය මණ්ඩල නාමාවලිය"
+
+msgid "New staff account"
+msgstr "නව කාර්ය මණ්ඩල ගිණුම"
+
+msgid "Staff access"
+msgstr "කාර්ය මණ්ඩල ප්‍රවේශය"
+
+msgid "Staff account removal"
+msgstr "කාර්ය මණ්ඩල ගිණුම ඉවත් කිරීම"
+
+msgid "Your profile"
+msgstr "ඔබේ පැතිකඩ"
+
+msgid "Password change"
+msgstr "මුරපද වෙනස"
+
+msgid "Password change confirmation"
+msgstr "මුරපද වෙනස තහවුරු කිරීම"
+
+msgid "Activity marks"
+msgstr "ක්‍රියාකාරකම් ලකුණු"
+
+msgid "New activity"
+msgstr "නව ක්‍රියාකාරකම"
+
+msgid "Activity Excel export"
+msgstr "ක්‍රියාකාරකමේ Excel අපනයනය"
+
+msgid "Account information"
+msgstr "ගිණුම් තොරතුරු"
+
+msgid "Class list"
+msgstr "පන්ති ලැයිස්තුව"
+
+msgid "Language settings"
+msgstr "භාෂා සැකසුම්"
+
+msgid "Sign-in page"
+msgstr "පිවිසුම් පිටුව"
+
+msgid "Sign-out page"
+msgstr "පිටවීමේ පිටුව"
+
+msgid "Signed in"
+msgstr "පිවිසුණි"
+
+msgid "Sign-in failed"
+msgstr "පිවිසුම අසාර්ථකයි"
+
+msgid "Signed out"
+msgstr "පිටවුණි"
+
+msgid "Class saved"
+msgstr "පන්තිය සුරැකිණි"
+
+msgid "Subject saved"
+msgstr "විෂයය සුරැකිණි"
+
+msgid "Student enrolment saved"
+msgstr "සිසු ලියාපදිංචිය සුරැකිණි"
+
+msgid "Student transferred"
+msgstr "සිසුවා මාරු කරන ලදී"
+
+msgid "Staff account created"
+msgstr "කාර්ය මණ්ඩල ගිණුම සාදන ලදී"
+
+msgid "Staff access updated"
+msgstr "කාර්ය මණ්ඩල ප්‍රවේශය යාවත්කාලීන කරන ලදී"
+
+msgid "Staff archived"
+msgstr "කාර්ය මණ්ඩල ගිණුම සංරක්ෂණය කරන ලදී"
+
+msgid "Staff account deleted"
+msgstr "කාර්ය මණ්ඩල ගිණුම මකා දමන ලදී"
+
+msgid "Activity created"
+msgstr "ක්‍රියාකාරකම සාදන ලදී"
+
+msgid "Draft saved"
+msgstr "කෙටුම්පත සුරැකිණි"
+
+msgid "an application page"
+msgstr "යෙදුම් පිටුවක්"
+
+msgid "Attempted: %(page)s"
+msgstr "උත්සාහ කළේ: %(page)s"
+
+msgid "Viewed staff profile"
+msgstr "කාර්ය මණ්ඩල පැතිකඩ බැලීය"
+
+msgid "Requested an Excel export"
+msgstr "Excel අපනයනයක් ඉල්ලා සිටියේය"
+
+msgid "Opened: %(page)s"
+msgstr "විවෘත කළේ: %(page)s"
+
+msgid "Submitted: %(page)s"
+msgstr "ඉදිරිපත් කළේ: %(page)s"
+
+msgid "Failed"
+msgstr "අසාර්ථකයි"
+
+msgid "Recorded"
+msgstr "සටහන් කරන ලදී"
+
+msgid "Completed"
+msgstr "සම්පූර්ණයි"
+
+msgid "Redirected"
+msgstr "යළි යොමු කරන ලදී"
+
+msgid "Access denied"
+msgstr "ප්‍රවේශය ප්‍රතික්ෂේප විය"
+
+msgid "Not found"
+msgstr "හමු නොවීය"
+
+msgid "Conflicting edit"
+msgstr "වෙනස්කම් අතර ගැටුමක්"
+
+msgid "Validation failed"
+msgstr "වලංගුකරණය අසාර්ථකයි"
+
+msgid "Server error"
+msgstr "සේවාදායක දෝෂය"
+
+msgid "Request failed"
+msgstr "ඉල්ලීම අසාර්ථකයි"
+
+msgid "Group added"
+msgstr "කණ්ඩායම එක් කරන ලදී"
+
+msgid "Student withdrawn"
+msgstr "සිසුවා ඉවත් කරන ලදී"
+
+msgid "Sign-in revoked; history preserved"
+msgstr "පිවිසුම අවලංගු කර ඉතිහාසය සුරකින ලදී"
+
+msgid "Removed account"
+msgstr "ඉවත් කළ ගිණුම"
+
+msgid "%(count)s mark changed"
+msgid_plural "%(count)s marks changed"
+msgstr[0] "ලකුණක් වෙනස් කරන ලදී (%(count)s)"
+msgstr[1] "ලකුණු %(count)s ක් වෙනස් කරන ලදී"
+
+msgid "%(count)s membership changed"
+msgid_plural "%(count)s memberships changed"
+msgstr[0] "සාමාජිකත්වයක් වෙනස් කරන ලදී (%(count)s)"
+msgstr[1] "සාමාජිකත්ව %(count)s ක් වෙනස් කරන ලදී"

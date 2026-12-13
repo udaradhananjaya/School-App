@@ -14,7 +14,7 @@
   <section class="panel">
     <div class="summary-header">
       <h2>{% translate "Students" %}</h2>
-      <a href="{% url 'student-create' school_class.id %}">{% translate "Add synthetic student" %}</a>
+      <a class="action action-add" href="{% url 'student-add' %}?class={{ school_class.id }}">{% translate "Add synthetic student" %}</a>
     </div>
     {% include "workspace/student_rows.html" %}
   </section>

@@ -1,4 +1,5 @@
 import os
+from ipaddress import IPv4Address
 from pathlib import Path
 from secrets import token_urlsafe
 
@@ -7,6 +8,8 @@ PROJECT_DIR = BASE_DIR.parent
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or token_urlsafe(48)
 DEBUG = False
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
+if lan_ip := os.environ.get("SCHOOL_LAN_IP"):
+    ALLOWED_HOSTS.append(str(IPv4Address(lan_ip)))
 
 INSTALLED_APPS = [
     "django.contrib.auth",
@@ -26,6 +29,8 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "apps.audit.middleware.ActivityAuditMiddleware",
+    "apps.accounts.middleware.RequirePasswordChangeMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 ROOT_URLCONF = "config.urls"
@@ -35,11 +40,12 @@ TEMPLATES = [
         "DIRS": [PROJECT_DIR / "frontend" / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
+            "libraries": {"asset_tags": "config.asset_tags"},
             "context_processors": [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "apps.workspace.context.navigation",
-            ]
+            ],
         },
     }
 ]

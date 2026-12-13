@@ -1,16 +1,35 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block title %}{{ title }} · {% translate "School Assessment" %}{% endblock %}
+{% block title %}{{ title }} · {% translate "School Management System" %}{% endblock %}
 {% block content %}
 <a href="{{ back_url }}">{% translate "Back" %}</a>
 <h1>{{ title }}</h1>
+{% if record_label %}<p><strong>{{ record_label }}</strong></p>{% endif %}
 {% if note %}<p class="muted">{{ note }}</p>{% endif %}
 {% if request.resolver_match.url_name == "profile" %}<p><a href="{% url 'password_change' %}">{% translate "Change password" %}</a></p>{% endif %}
+{% if profile_setup_pending %}<p>{% translate "Review and save your profile before getting started. Use synthetic details in this demo." %}</p>{% endif %}
 {% if saved %}<p class="saved" role="status">{% translate "Changes saved." %}</p>{% endif %}
-{% if read_only %}<p>{% translate "This enrolment is withdrawn." %}</p>{% endif %}
-<form class="panel editor" method="post">
+{% if transfer_url %}<p><a class="action" href="{{ transfer_url }}">{% translate "Transfer student" %}</a></p>{% endif %}
+{% if read_only %}<p>{% if read_only_reason %}{{ read_only_reason }}{% else %}{% translate "This enrolment is withdrawn." %}{% endif %}</p>{% endif %}
+<form class="panel editor" method="post"{% if class_subject_picker %} data-class-subject-picker{% endif %}>
   {% csrf_token %}
   {{ form.as_div }}
-  {% if not read_only %}<button>{% translate "Save changes" %}</button>{% endif %}
+  {% if not read_only %}<button{% if danger %} class="danger"{% endif %}>{% if submit_label %}{{ submit_label }}{% else %}{% translate "Save changes" %}{% endif %}</button>{% endif %}
 </form>
+{% if enrolment_history %}
+<section class="panel">
+  <h2>{% translate "Class enrolment history" %}</h2>
+  <ul>{% for row in enrolment_history %}
+    <li><a href="{% url 'student-edit' row.school_class_id row.id %}">{{ row.school_class.label }} · {{ row.school_class.year.label }}</a></li>
+  {% endfor %}</ul>
+</section>
+{% endif %}
+{% if past_activities %}
+<section class="panel">
+  <h2>{% translate "Activities in the original class" %}</h2>
+  <ul>{% for activity in past_activities %}
+    <li><a href="{% url 'assessment' activity.id %}">{{ activity.title }}</a></li>
+  {% endfor %}</ul>
+</section>
+{% endif %}
 {% endblock %}

@@ -1,0 +1,5 @@
+{% for label, query, direction in headers %}
+  <th scope="col"{% if direction %} aria-sort="{{ direction }}"{% endif %}>
+    <a href="?{{ query }}">{{ label }}{% if direction %} <span aria-hidden="true">{% if direction == "ascending" %}↑{% else %}↓{% endif %}</span>{% endif %}</a>
+  </th>
+{% endfor %}

@@ -1,23 +1,29 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block content %}
-<h1>{% translate "Users" %}</h1>
-{% for school, rows in groups %}
+<div class="summary-header">
+  <h1>{% translate "Users" %}</h1>
+  <div class="actions">{% for school in schools %}
+    <a class="action action-add" href="{% url 'user-create' school.id %}">{% translate "Add staff user" %}{% if schools|length > 1 %} · {{ school.name }}{% endif %}</a>
+  {% endfor %}</div>
+</div>
+{% if request.GET.saved == "1" %}<p class="saved" role="status">{% translate "Staff account removed." %}</p>{% endif %}
+{% url 'users' as clear_url %}
+{% include "workspace/table_filters.html" %}
 <section class="panel">
-  <div class="summary-header">
-    <h2>{{ school.name }}</h2>
-    <a href="{% url 'user-create' school.id %}">{% translate "Add staff user" %}</a>
-  </div>
   <div class="table-scroll"><table>
-    <thead><tr><th scope="col">{% translate "Login ID" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Access" %}</th></tr></thead>
-    <tbody>{% for row, editable in rows %}
-      <tr><th scope="row">{{ row.get_username }}</th>
-        <td>{% if row.is_active %}{% translate "Active" %}{% else %}{% translate "Inactive" %}{% endif %}</td>
-        <td>{% if editable %}<a href="{% url 'user-edit' school.id row.id %}">{% translate "Manage staff access" %}</a>
-            {% else %}{% translate "Protected account" %}{% endif %}</td>
+    <thead><tr>{% include "workspace/sortable_headers.html" %}</tr></thead>
+    <tbody>{% for school, member, protected in staff_rows %}
+      <tr>
+        <th scope="row"><a href="{% url 'user-detail' school.id member.id %}">{{ member.get_username }}</a></th>
+        <td>{{ member.get_full_name|default:"—" }}</td>
+        <td>{{ school.name }}</td>
+        <td>{% if member.is_active %}{% translate "Active" %}{% else %}{% translate "Inactive" %}{% endif %}</td>
+        <td>{% if protected %}{% translate "Protected account" %}{% else %}
+          <a href="{% url 'user-edit' school.id member.id %}">{% translate "Manage staff access" %}</a>
+        {% endif %}</td>
       </tr>
-    {% endfor %}</tbody>
+    {% empty %}<tr><td colspan="5">{% translate "No matching users." %}</td></tr>{% endfor %}</tbody>
   </table></div>
 </section>
-{% endfor %}
 {% endblock %}

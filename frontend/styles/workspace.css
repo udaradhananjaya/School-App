@@ -1,0 +1,9 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../templates";
+
+@theme inline {
+  --color-app-muted: var(--muted);
+  --color-app-surface: var(--surface);
+}

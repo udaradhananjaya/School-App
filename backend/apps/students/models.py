@@ -18,6 +18,9 @@ class Enrolment(UUIDModel):
     student = models.ForeignKey(Student, on_delete=models.PROTECT)
     school_class = models.ForeignKey(SchoolClass, on_delete=models.PROTECT)
     active = models.BooleanField(default=True)
+    previous_enrolment = models.OneToOneField(
+        "self", null=True, blank=True, on_delete=models.PROTECT, related_name="next_enrolment"
+    )
 
     class Meta:
         constraints = [

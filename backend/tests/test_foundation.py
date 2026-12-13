@@ -32,7 +32,7 @@ class FoundationTests(TestCase):
                 "password": "demo-test-only",
             },
         )
-        self.assertRedirects(response, reverse("dashboard"))
+        self.assertRedirects(response, reverse("profile"))
         roster = self.client.get(self.roster_url)
         self.assertEqual(len(roster.json()["roster"]), 40)
         self.assertIn("no-store", roster["Cache-Control"])

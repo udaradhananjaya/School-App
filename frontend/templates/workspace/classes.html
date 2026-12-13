@@ -1,13 +1,28 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block content %}
-<h1>{% translate "Classes" %}</h1>
-<div class="actions">{% for school in schools %}
-  <a class="action" href="{% url 'class-create' school.id %}">{% translate "Add class" %}{% if schools|length > 1 %} · {{ school.name }}{% endif %}</a>
-{% endfor %}</div>
+{% get_current_language as language %}
+<div class="summary-header">
+  <h1>{% translate "Classes" %}</h1>
+  <div class="actions">{% for school in schools %}
+    <a class="action action-add" href="{% url 'class-create' school.id %}">{% translate "Add class" %}{% if schools|length > 1 %} · {{ school.name }}{% endif %}</a>
+  {% endfor %}</div>
+</div>
+{% url 'classes' as clear_url %}
+{% include "workspace/table_filters.html" %}
 <section class="panel">
-  <ul class="items">{% for row in classes %}
-    <li><a href="{% url 'class-detail' row.id %}"><strong>{{ row.label }}</strong><span>{{ row.year.label }} · {{ row.year.school.name }}</span></a></li>
-  {% empty %}<li>{% translate "No classes available." %}</li>{% endfor %}</ul>
+  <div class="table-scroll"><table>
+    <thead><tr>{% include "workspace/sortable_headers.html" %}</tr></thead>
+    <tbody>{% for row in classes %}
+      <tr>
+        <th scope="row"><a href="{% url 'class-detail' row.id %}">{{ row.label }}</a></th>
+        <td>{{ row.year.label }}</td>
+        <td>{% if language == "si" %}{{ row.medium.name_si }}{% else %}{{ row.medium.name_en }}{% endif %}</td>
+        <td>{{ row.year.school.name }}</td>
+        <td>{{ row.student_count|default_if_none:"—" }}</td>
+        <td>{{ row.subject_count }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="6">{% translate "No matching classes." %}</td></tr>{% endfor %}</tbody>
+  </table></div>
 </section>
 {% endblock %}

@@ -88,14 +88,21 @@ class DraftForm(forms.Form):
             )
             self.fields[score] = forms.DecimalField(
                 label=_("%(row)s score") % {"row": label},
-                initial=current.score,
+                initial=format(current.score.normalize(), "f")
+                if current.score is not None
+                else None,
                 required=False,
                 min_value=0,
                 max_value=assessment.maximum,
                 max_digits=12,
                 decimal_places=4,
                 widget=forms.NumberInput(
-                    attrs={"data-score": "", "step": "0.0001", "inputmode": "decimal"}
+                    attrs={
+                        "data-score": "",
+                        "step": "0.0001",
+                        "inputmode": "decimal",
+                        "enterkeyhint": "next",
+                    }
                 ),
             )
             self.mark_rows.append((row, label, self[score], self[status]))

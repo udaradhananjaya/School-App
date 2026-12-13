@@ -1,18 +1,37 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block content %}
-<h1>{% translate "Dashboard" %}</h1>
-<dl class="metrics">
-  <div><dt>{% translate "Classes" %}</dt><dd><a href="{% url 'classes' %}">{{ class_count }}</a></dd></div>
-  <div><dt>{% translate "Subject offerings" %}</dt><dd><a href="{% url 'subjects' %}">{{ offering_count }}</a></dd></div>
-  <div><dt>{% translate "Activity drafts" %}</dt><dd>{{ draft_count }}</dd></div>
+<h1 class="page-title">{% translate "Dashboard" %}</h1>
+{% firstof user.first_name user.get_username as welcome_name %}
+<div class="dashboard-welcome">
+  <p>{% blocktranslate with name=welcome_name %}Welcome, {{ name }}!{% endblocktranslate %}</p>
+</div>
+<dl class="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:gap-5" aria-label="{% translate 'Dashboard' %}">
+  <div class="metric-card rounded-2xl bg-app-surface p-4 sm:p-5">
+    <span aria-hidden="true" class="metric-icon metric-icon-classes"></span>
+    <dt class="mt-3 text-sm font-medium text-app-muted">{% translate "Classes" %}</dt>
+    <dd class="metric-value"><a href="{% url 'classes' %}">{{ class_count }}</a></dd>
+  </div>
+  <div class="metric-card rounded-2xl bg-app-surface p-4 sm:p-5">
+    <span aria-hidden="true" class="metric-icon metric-icon-subjects"></span>
+    <dt class="mt-3 text-sm font-medium text-app-muted">{% translate "Subject offerings" %}</dt>
+    <dd class="metric-value"><a href="{% url 'subjects' %}">{{ offering_count }}</a></dd>
+  </div>
+  <div class="metric-card rounded-2xl bg-app-surface p-4 sm:p-5">
+    <span aria-hidden="true" class="metric-icon metric-icon-drafts"></span>
+    <dt class="mt-3 text-sm font-medium text-app-muted">{% translate "Activity drafts" %}</dt>
+    <dd class="metric-value">{{ draft_count }}</dd>
+  </div>
 </dl>
 <h2>{% translate "Your classes" %}</h2>
 {% get_current_language as language %}
+<div class="grid gap-4 xl:grid-cols-2">
 {% for school_class, offerings in class_groups %}
-  <section class="panel">
-    <p class="eyebrow">{{ school_class.year.label }} · {% if language == "si" %}{{ school_class.medium.name_si }}{% else %}{{ school_class.medium.name_en }}{% endif %}</p>
-    <h3><a href="{% url 'class-detail' school_class.id %}">{{ school_class.label }}</a></h3>
+  <section class="class-card min-w-0 rounded-2xl bg-app-surface p-4 sm:p-5">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <h3 class="m-0 text-lg font-semibold"><a href="{% url 'class-detail' school_class.id %}">{{ school_class.label }}</a></h3>
+      <p class="eyebrow m-0 text-sm">{{ school_class.year.label }} · {% if language == "si" %}{{ school_class.medium.name_si }}{% else %}{{ school_class.medium.name_en }}{% endif %}</p>
+    </div>
     <ul class="items">{% for offering in offerings %}
       <li><a href="{% url 'offering' offering.id %}">{% if language == "si" %}{{ offering.subject.name_si }}{% else %}{{ offering.subject.name_en }}{% endif %}<span aria-hidden="true">→</span></a></li>
     {% empty %}<li>{% translate "No subject offerings yet." %}</li>{% endfor %}</ul>
@@ -20,4 +39,5 @@
 {% empty %}
   <p>{% translate "No class subjects are available to this account." %}</p>
 {% endfor %}
+</div>
 {% endblock %}

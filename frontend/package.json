@@ -1,0 +1,11 @@
+{
+  "name": "school-management-system-styles",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ./styles/workspace.css -o ./static/workspace.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

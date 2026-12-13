@@ -1,4 +1,4 @@
-# Grade 6 School Assessment
+# School Management System
 
 Local development prototype for Sri Lankan Grade 6 marks entry. Use **synthetic data only**. See the [roadmap](docs/ROADMAP.md), [decision log](docs/DECISIONS.md), [database and API notes](docs/DATABASE.md), [assessment boundaries](docs/ASSESSMENT_RULES.md) and [security notes](docs/SECURITY.md).
 
@@ -18,6 +18,17 @@ python -m venv .venv
 
 Open <http://127.0.0.1:8000/>. The seed command prompts for a password on first creation; subsequent runs preserve the password and existing marks. Use login ID `demo-teacher`.
 
+### Test on a phone over Wi-Fi
+
+For synthetic data on a trusted LAN only, set the PC's LAN IPv4 in PowerShell and bind Django to that address:
+
+```powershell
+$env:SCHOOL_LAN_IP = '192.168.31.253'
+.venv/Scripts/python.exe backend/manage.py runserver "${env:SCHOOL_LAN_IP}:8000" --insecure
+```
+
+Open <http://192.168.31.253:8000/> on a phone on the same network. Update the example if the PC's address changes. If Windows Firewall blocks the connection, allow inbound TCP 8000 only on the trusted private network and only from the local subnet. Do not use port forwarding. The normal launch remains loopback-only.
+
 ### Try the management workspace
 
 ```powershell
@@ -27,13 +38,28 @@ Open <http://127.0.0.1:8000/>. The seed command prompts for a password on first 
 
 Choose a password for the local `demo-admin` account when prompted. It is a principal for the synthetic school, not a Django superuser. Sign in with it to manage classes and offerings, bilingual subject names, synthetic enrolments, and staff accounts. To let `demo-teacher` manage the synthetic 6A roster, set its primary class assignment in **Users**; its existing subject assignment already permits marks entry.
 
-Use the profile badge to edit your own names or change your password. The theme follows the device initially. Choosing the opposite theme persists for this browser; **Use system theme** removes that override.
+If you forgot the local principal password, run `.venv/Scripts/python.exe backend/manage.py changepassword demo-admin`. A Django superuser does not bypass the app's school and teaching assignments.
+
+Use the profile badge to edit your own names or change your password. In **Settings**, choose **Follow device**, **Light**, or **Dark**, and choose a theme default or one of ten accent colors. Save settings to apply your preferences to your account on any device.
 
 1. Open **6A → Mathematics → Demo: Individual exercise**. Enter scores (including zero), or choose a non-scored status. Enter moves to the next score; Shift+Enter moves back. Save the draft and compare the provisional activity summary with its Excel export.
 2. Open **Demo: Group exercise**, enter a group name and save. Open **Group membership**, assign at least one synthetic student, then enter and save a group score. Group scores do not become individual marks.
 3. Use the language control to switch between English and Sinhala. Activity names and criteria entered by staff are stored as entered.
 
-The local server enables development static files with `--insecure` on loopback only. It generates a new session-signing secret on restart unless a local `DJANGO_SECRET_KEY` is configured in the shell, so restarting may require signing in again.
+Use `--insecure` to enable development static files on loopback or the explicitly configured trusted LAN address. The server generates a new session-signing secret on restart unless a local `DJANGO_SECRET_KEY` is configured in the shell, so restarting may require signing in again.
+
+### Rebuild the workspace styles
+
+The shared shell, dashboard and sign-in adapt patterns from the [TailAdmin HTML community edition](https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template); see the [MIT notice](frontend/TAILADMIN-LICENSE.txt). The compiled stylesheet is included, so running Django does not require Node or a separate frontend server. When changing Tailwind classes or the CSS source, rebuild locally with Node 22 and npm:
+
+```powershell
+Push-Location frontend
+npm.cmd ci
+npm.cmd run build
+Pop-Location
+```
+
+The build scans the Django templates, omits Tailwind's reset, and writes the versioned stylesheet served by Django. Keep the generated CSS current with the templates.
 
 ## Checks
 
@@ -46,7 +72,7 @@ The local server enables development static files with `--insecure` on loopback 
 node --check frontend/static/marks.js
 ```
 
-There is no JS bundle or production build in this slice. The test runner uses a separate database. On macOS/Linux use `.venv/bin/python`.
+There is no JavaScript bundle. The test runner uses a separate database. On macOS/Linux use `.venv/bin/python` and `npm` instead of `npm.cmd`.
 
 To rebuild the compiled Sinhala catalogue after editing it:
 

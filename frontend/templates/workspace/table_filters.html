@@ -1,0 +1,10 @@
+{% load i18n %}
+<form class="actions search table-filters" method="get">
+  {% if not hide_sort %}
+    <input type="hidden" name="sort" value="{{ sort }}">
+    <input type="hidden" name="direction" value="{{ direction }}">
+  {% endif %}
+  {% for field in filters %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+  <button>{% translate "Search" %}</button>
+  <a href="{{ clear_url }}">{% translate "Clear filters" %}</a>
+</form>

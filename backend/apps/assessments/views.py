@@ -87,6 +87,7 @@ def detail(request, assessment_id):
         {
             "assessment": assessment,
             "form": form,
+            "editable_groups": [row for row in group_rows if not row.sealed],
             "can_write": can_write,
             "conflict": conflict,
             "saved": not posting and request.GET.get("saved") == "1",

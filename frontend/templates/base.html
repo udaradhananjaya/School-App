@@ -1,27 +1,29 @@
-{% load i18n static %}
+{% load i18n asset_tags %}
 {% get_current_language as language %}
 <!doctype html>
-<html lang="{{ language }}">
+<html lang="{{ language }}" data-theme="{{ user.theme_preference|default:'system' }}" data-accent="{{ user.accent_preference|default:'default' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% translate "School Assessment" %}{% endblock %}</title>
-  <script src="{% static 'theme.js' %}"></script>
-  <link rel="stylesheet" href="{% static 'school.css' %}">
-  <script src="{% static 'marks.js' %}" defer></script>
+  <title>{% block title %}{% translate "School Management System" %}{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% versioned_static 'school-logo.svg' %}">
+  <script src="{% versioned_static 'theme.js' %}"></script>
+  <link rel="stylesheet" href="{% versioned_static 'school.css' %}">
+  <link rel="stylesheet" href="{% versioned_static 'workspace.css' %}">
+  <script src="{% versioned_static 'marks.js' %}" defer></script>
+  <script src="{% versioned_static 'students.js' %}" defer></script>
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <a class="skip" href="#main">{% translate "Skip to content" %}</a>
   <header class="top">
-    <div class="wrap top-inner">
-      <a class="brand" href="{% url 'dashboard' %}">{% translate "School Assessment" %}</a>
+    <div class="top-inner {% if user.is_authenticated %}top-workspace{% else %}wrap{% endif %}">
+      <a class="brand inline-flex min-w-0 items-center gap-3" href="{% url 'dashboard' %}">
+        <svg class="brand-mark" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+          <use href="{% versioned_static 'school-logo.svg' %}#school-cap"></use>
+        </svg>
+        <span>{% translate "School Management System" %}</span>
+      </a>
       <div class="actions">
-        <button class="quiet theme-toggle" type="button" data-theme-toggle hidden
-                data-light="{% translate 'Use light theme' %}"
-                data-dark="{% translate 'Use dark theme' %}"
-                data-system="{% translate 'Use system theme' %}">
-          <span aria-hidden="true">◐</span> <span data-theme-label></span>
-        </button>
         <form method="post" action="{% url 'set_language' %}">
           {% csrf_token %}
           <input type="hidden" name="next" value="{{ request.path }}">

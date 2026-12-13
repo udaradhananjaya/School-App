@@ -1,4 +1,4 @@
-# AGENTS.md — Grade 6 School Assessment and Management System
+# AGENTS.md — School Management System
 
 ## 1. Agent mandate
 
@@ -149,11 +149,11 @@ Use explicit score status constraints: scored requires a valid numeric score; ab
 - `textbooks`, `textbook_distribution`, `inventory_items`, `inventory_transactions`.
 - `sync_operations` (client operation UUID, idempotency, revision, actor, outcome) for offline support.
 
-## 7. Proposed technology and repository architecture
+## 7. Implemented architecture and future options
 
-Use a modular monolith backend; no microservices for this scale. Proposed stack (not mandated by school): React + TypeScript + Vite, Tailwind CSS and shadcn/ui where useful; Django + Django REST Framework; PostgreSQL; OpenPyXL for XLSX; Recharts for charts; i18n library with English/Sinhala translation catalogues; PWA service worker and IndexedDB only for approved offline data. Use currently supported compatible releases and lock dependencies. Check official documentation for version-sensitive APIs. Prefer same-origin deployment with secure Django session cookies and CSRF protection; avoid storing authentication tokens in localStorage. Use pytest/pytest-django or Django test runner, frontend unit tests and Playwright for critical workflows. Git private repository for code and synthetic fixtures only.
+Maintain the modular Django monolith. The prototype uses Python 3.13, Django 5.2 LTS, same-origin session authentication and CSRF, Django templates with progressively enhanced JavaScript, English/Sinhala gettext catalogues, OpenPyXL, SQLite for local development, and PostgreSQL as the production database target. React/TypeScript, a dedicated API client, and a PWA are future options, not prerequisites or parallel stacks. Keep dependencies locked and use the Django test runner, Ruff and the Playwright smoke test. Use the public GitHub repository only for explicitly authorised code and synthetic fixtures; it is not an app deployment and must never hold school records, credentials or database files.
 
-Suggested repository layout (adapt if existing conventions differ):
+Key repository locations:
 
 ```text
 AGENTS.md
@@ -172,14 +172,12 @@ backend/
     assessments/
     reports/
     audit/
+    workspace/
   tests/
 frontend/
-  src/
-    app/
-    features/
-    components/
-    api/
-    locales/
+  templates/
+  static/
+  locales/
   tests/
 docs/
   DECISIONS.md
@@ -189,7 +187,9 @@ docs/
   SECURITY.md
 ```
 
-Use Docker Compose for reproducible local development if available; document non-Docker alternative if needed. Keep secrets in environment variables or approved secret store. Never commit `.env`, database backups, uploaded files or real student data. Implement API contracts under `/api/v1/`, typed frontend API client, consistent errors, pagination where needed and server-side validation. Example endpoints: `/me/`, `/classes/`, `/class-subjects/`, `/assessments/`, `/assessments/{id}/roster/`, `/assessments/{id}/marks/bulk/`, `/assessments/{id}/groups/`, `/assessments/{id}/submit/`, `/reports/term/`, `/reports/annual/`, `/reports/export/`. Names are illustrative; document actual contracts. Keep calculation logic out of UI and views; backend is authoritative. Do not introduce external runtime services without approval.
+Follow the [README](README.md) for setup and verification. The normal dev server is loopback-only. Opt in to a specific LAN IPv4 using `SCHOOL_LAN_IP` for synthetic phone testing on a trusted network; LAN testing is not approved production access. Docker Compose is optional for local PostgreSQL; do not assume the PostgreSQL path has been verified just because SQLite tests pass. Never commit `.env`, backups, uploads or real records. Keep domain writes in transactional services and calculations on the backend. Use the existing scoped `/api/v1/` read contracts and CSRF-protected HTML forms; document new API contracts as they are built in [DATABASE.md](docs/DATABASE.md). Do not introduce external runtime services without approval.
+
+Reusable conventions: keep static links content-versioned so an updated template cannot load a cached old stylesheet or script. Reuse the shared directory filter and sortable header templates, and the same scope on counts, searches, exports and object routes. Compile the Sinhala catalogue when changing translated messages.
 
 ## 8. UI and usability
 
@@ -258,12 +258,27 @@ Do not rush production with real student data merely to meet a date. If criteria
 
 Request blank/anonymised official assessment sheets, sample completed calculations using fictitious students, school-approved privacy policy and report examples. Record approvals in `docs/DECISIONS.md` and rules in `docs/ASSESSMENT_RULES.md`. Until then, use clearly marked demo rules only and keep unresolved production operations disabled.
 
-## 13. First task for the coding agent
+## 13. Implementation status and remaining work
 
-1. Inspect current repository and read this file. Identify existing code and tooling; do not overwrite it.
-2. Create a concise implementation plan and decision log, including the blockers above. Establish the local development environment, project structure, dependency locks and test commands. Use a synthetic seed dataset.
-3. Implement the first vertical slice: login, academic year/term, one Grade 6 class, one subject, teacher assignment, synthetic students and subject enrolments. Verify object-level access before marks entry.
-4. Add assessment definition, individual bulk entry and group membership/marks; use labelled synthetic criteria. Build deterministic calculation service and unit tests. Show an illustrative student/class summary and Excel export.
-5. Demonstrate the slice to the product owner, request approved assessment examples and resolve privacy/hosting blockers. Extend to all four classes and subjects through configuration only after validation.
+The first synthetic-data vertical slice is built. The statuses below describe the current working tree, not a school approval, GitHub release, or deployment. See the [changelog](CHANGELOG.md) for individual changes and the [roadmap](docs/ROADMAP.md) for sequencing. Keep this matrix current when a feature materially changes.
 
-Do not attempt all modules in the first coding session. The immediate deliverable is a running, tested local prototype with synthetic data and reproducible setup instructions, not a production deployment. Keep changes incremental and report blockers candidly.
+| Requirement | Built in the prototype | Still needed |
+|---|---|---|
+| FR-01 Staff access | Session login; school-scoped principals, class teachers and subject teachers; staff directory and scoped assignments. Self-service profile/password, first-sign-in profile prompt, optional forced temporary-password change. Principals can remove eligible unused accounts or archive accounts with history. | Approved delegation and provisioning/recovery process. Technical superusers must not bypass school permissions; do not allow a principal to remove a protected or cross-school account. |
+| FR-02 Academic setup | Year, term, grade, medium, class, subject, offering and enrolment models; sortable school-scoped class and subject management. Repeatable seed for 6A Mathematics, 40 fictitious students and three terms. | Academic-year, term, grade and medium setup UI; validate configuration for all four classes and their actual subjects, mediums and staff. Do not hardcode configuration or infer D-12. |
+| FR-03 Student management | Search, filters, registration with class selection, subject enrolments, withdrawal, and principal-only transfer between sections in the same school, grade and year. Transfer links the old and new enrolments, carries only shared active subjects and leaves historical marks where they were earned. | Approved identity and contact fields, approved roster identifier, dated enrolment/assignment lifecycle, broader historical overlap safeguards, and approved transfer authority. Do not enable real student records until D-04 is resolved. |
+| FR-04 Assessments | Formative/summative is independent of individual/group. Synthetic title, one criterion and a configurable decimal maximum; roster snapshot. | Multi-criterion rubrics, competency descriptors, weights, immutable rule versions and approved examples (D-01). |
+| FR-05 Individual marks | Editable draft grid, keyboard navigation, mobile numeric keypad and Next score, explicit mark statuses, row errors, unsaved-change feedback, atomic draft saves and revision conflicts. | The draft-entry slice is built; verify with class teachers on representative devices and extend it to approved multi-criterion activities and review (FR-04/FR-08). |
+| FR-06 Group marks | Assessment-specific membership and independent group marks; bulk assignment, select all and random balancing among editable groups. Scored membership is locked. Random assignment is a draft convenience, not a policy or a grade calculation. | Approved group membership, corrections, contributions and per-student attribution. Never copy a group score onto student results by assumption (D-02). |
+| FR-07 Evaluation | Deterministic decimal direct percentages and a clearly labelled provisional activity mean. Zero is distinct from every non-scored status. | Approved weighted evaluation, missing/exempt and applicability handling, rounding, grades, ranks/ties and support flags (D-01–D-03). |
+| FR-08 Review | Revision-checked drafts and change audits only. | Submit, review, reject with reason, finalise, authorised reopen and approval history. Publishing is separate and blocked by approval rules (D-07). |
+| FR-09 Summaries | Activity-level completion, saved scores and provisional mean. | Student/subject/class/grade rollups, trends, term and annual summaries, including term completeness and comparable approved results. |
+| FR-10 Reports and exports | Scoped activity XLSX matching the provisional screen; spreadsheet text is escaped as literal cells. | Individual report cards, official class marks sheets, approved term/annual exports and reproducible final snapshots. Do not present provisional data as final. |
+| FR-11 Staff UI | Responsive sidebar, personalised dashboard, bilingual prototype UI, account-level system/light/dark theme and ten selectable accents. | School branding, Sinhala review and formal accessibility/usability checks; filters, progress and report navigation for the expanded MVP. |
+| FR-12 Security and operations | Server-side scope checks, CSRF, protected audit records and a searchable, filtered principal-only activity log. Authenticated server requests are logged alongside business events. | Production HTTPS/session settings, login throttling, recovery and feasible MFA, PostgreSQL concurrency/load checks, encrypted backup restoration, retention and rollback, and accepted pilot/hosting (D-04/D-05/D-11). |
+
+Preserve audit boundaries when adding routes: record named server-side requests and outcomes, not raw paths/query values, bodies, credentials or client-only interactions. Keep domain audits linked to successful transactions. Only school principals can view the admin log for their own schools; unscoped events and unidentified failed sign-ins are not shown there. Do not imply the request log is tamper-proof or that its retention has been approved. Staff contact fields are still synthetic-only, private to the owner and the authorised single-school principal detail view; do not add them to directories, exports or audit payloads.
+
+**Later releases not built (FR-13–FR-24):** attendance and absence alerts; parent portal; communication, acknowledgements, meetings and WhatsApp; offline entry/sync; homework tracking; learning resources; quizzes; timetable/calendar; behaviour/rewards; textbooks; inventory; and annual rollover/retention automation. Retain the exclusions in §3. Do not pull later modules into the January MVP without reprioritisation and approval.
+
+**Next priority:** demonstrate the prototype to the product owner and collect blank/anonymised assessment sheets, worked fictional examples and approval authorities. Finish activity rubrics and the review lifecycle in a narrow slice, then build summaries and exports against approved examples. Before rollout, verify PostgreSQL concurrency and restoration, accessibility, the class-teacher pilot, privacy, hosting and retention; confirm the exact release date and any deferrals. D-01–D-13 remain open unless recorded as approved in the [decision log](docs/DECISIONS.md).

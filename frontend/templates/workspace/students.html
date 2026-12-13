@@ -1,14 +1,11 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block content %}
-<h1>{% translate "Students" %}</h1>
-<form class="actions search" method="get">
-  <label for="student-search">{% translate "Search by synthetic ID" %}</label>
-  <input type="search" name="q" id="student-search" maxlength="32" value="{{ search }}">
-  <button>{% translate "Search" %}</button>
-</form>
-<div class="actions">{% for row in classes %}
-  <a class="action" href="{% url 'student-create' row.id %}">{% translate "Add student" %} · {{ row.label }} · {{ row.year.label }}</a>
-{% endfor %}</div>
+<div class="summary-header">
+  <h1>{% translate "Students" %}</h1>
+  <a class="action action-add" href="{% url 'student-add' %}">{% translate "Add student" %}</a>
+</div>
+{% url 'students' as clear_url %}
+{% include "workspace/table_filters.html" %}
 <section class="panel">{% include "workspace/student_rows.html" %}</section>
 {% endblock %}

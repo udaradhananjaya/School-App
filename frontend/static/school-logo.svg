@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" role="img" aria-label="Education">
+  <!-- Education artwork supplied by the user, via SVG Repo. -->
+  <g id="school-cap" transform="translate(4 -5)" stroke="#5e5e5e" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M43 32v13s-6.5530262 4-17 4S9 45 9 45V32"
+          fill="#1fe045" style="fill:var(--school-cap-color,#1fe045)"/>
+    <path d="M8.15678015 10.4405946C7.81773976 9.38915597 8.39730843 8.81230601 9.44669123 9.15068349L33.1790439 16.8032711C34.2304825 17.1423115 35.3583514 18.2715733 35.6967289 19.3209561L43.3493165 43.0533088C43.6883569 44.1047474 43.1087882 44.6815973 42.0594054 44.3432199L18.3270527 36.6906322C17.2756141 36.3515918 16.1477453 35.2223301 15.8093678 34.1729473Z"
+          transform="rotate(-45 25.753048 26.746952)"
+          fill="#1fe045" style="fill:var(--school-cap-color,#1fe045)"/>
+    <path d="M39 34v18"/>
+    <circle cx="39" cy="55" r="3" fill="#ff0000"/>
+    <path d="m10 27 4-2m0 4 4-2"/>
+  </g>
+</svg>

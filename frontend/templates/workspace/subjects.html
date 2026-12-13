@@ -2,25 +2,36 @@
 {% load i18n %}
 {% block content %}
 {% get_current_language as language %}
-<h1>{% translate "Subjects" %}</h1>
-{% if schools %}
+<div class="summary-header">
+  <h1>{% translate "Subjects" %}</h1>
+  <div class="actions">{% for school in schools %}
+    <a class="action action-add" href="{% url 'subject-create' school.id %}">{% translate "Add subject" %}{% if schools|length > 1 %} · {{ school.name }}{% endif %}</a>
+  {% endfor %}</div>
+</div>
+{% url 'subjects' as clear_url %}
+{% include "workspace/table_filters.html" %}
 <section class="panel">
-  <div class="summary-header">
-    <h2>{% translate "Subject catalogue" %}</h2>
-    <div class="actions">{% for school in schools %}
-      <a href="{% url 'subject-create' school.id %}">{% translate "Add subject" %}{% if schools|length > 1 %} · {{ school.name }}{% endif %}</a>
-    {% endfor %}</div>
+  <div class="table-scroll">
+    <table class="subject-directory">
+      <thead><tr>{% include "workspace/sortable_headers.html" %}</tr></thead>
+      <tbody>{% for subject in subject_rows %}
+        <tr>
+          <th scope="row">
+            {% if subject.school_id in editable_school_ids %}<a href="{% url 'subject-edit' subject.school_id subject.id %}">{% endif %}
+              {% if language == "si" %}{{ subject.name_si }}{% else %}{{ subject.name_en }}{% endif %}
+            {% if subject.school_id in editable_school_ids %}</a>{% endif %}
+          </th>
+          <td>{{ subject.code }}</td>
+          <td>
+            {% if subject.listed_offerings %}
+              <ul class="offering-list">{% for offering in subject.listed_offerings %}
+                <li><a href="{% url 'offering' offering.id %}">{{ offering.school_class.label }} · {{ offering.school_class.year.label }}</a></li>
+              {% endfor %}</ul>
+            {% else %}<span class="muted">{% translate "Not offered" %}</span>{% endif %}
+          </td>
+        </tr>
+      {% empty %}<tr><td colspan="3">{% translate "No matching subjects." %}</td></tr>{% endfor %}</tbody>
+    </table>
   </div>
-  <ul class="items">{% for subject in catalogue %}
-    <li><a href="{% url 'subject-edit' subject.school_id subject.id %}">
-      {% if language == "si" %}{{ subject.name_si }}{% else %}{{ subject.name_en }}{% endif %}
-      <span>{{ subject.code }}{% if schools|length > 1 %} · {{ subject.school.name }}{% endif %}</span>
-    </a></li>
-  {% empty %}<li>{% translate "No subjects in the catalogue." %}</li>{% endfor %}</ul>
-</section>
-{% endif %}
-<section class="panel">
-  <h2>{% translate "Subject offerings" %}</h2>
-  {% include "workspace/offering_links.html" %}
 </section>
 {% endblock %}

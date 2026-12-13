@@ -19,11 +19,31 @@
     <p>{% translate "Group scores are not assigned to students. Membership is locked once a group is scored." %}</p>
     <p>{{ form.group_name.label_tag }} {{ form.group_name }}{{ form.group_name.errors }}
       <small>{% translate "Save the draft to add the group to the choices below." %}</small></p>
-    <details {% if not form.mark_rows or form.errors %}open{% endif %}>
+    <details {% if not form.mark_rows or form.errors %}open{% endif %} data-group-membership>
       <summary>{% translate "Group membership" %}</summary>
+      {% if editable_groups and not conflict %}
+      <div class="actions bulk-members" data-bulk-controls hidden
+           data-updated-message="{% translate 'Group assignments updated. Save the draft to keep them.' %}">
+        <label><input type="checkbox" data-member-select-all> {% translate "Select all eligible students" %}</label>
+        <label for="bulk-group">{% translate "Target group" %}</label>
+        <select id="bulk-group" data-bulk-group>
+          <option value="">{% translate "Choose a group" %}</option>
+          {% for group in editable_groups %}<option value="{{ group.id }}">{{ group.name }}</option>{% endfor %}
+        </select>
+        <button type="button" class="secondary" data-bulk-assign disabled>{% translate "Assign selected students" %}</button>
+        <button type="button" class="random-assign" data-bulk-random disabled>{% translate "Randomly assign selected" %}</button>
+        <span data-bulk-status role="status"></span>
+      </div>
+      {% endif %}
       <div class="members">
         {% for row, field in form.member_rows %}
-          <div>{{ field.label_tag }} {{ field }}{{ field.errors }}</div>
+          <div data-member>
+            {% if editable_groups and not conflict and not field.field.disabled %}
+              <input type="checkbox" data-member-pick hidden
+                     aria-label="{% blocktranslate with student=field.label %}Select {{ student }}{% endblocktranslate %}">
+            {% endif %}
+            {{ field.label_tag }} {{ field }}{{ field.errors }}
+          </div>
         {% empty %}<p>{% translate "No eligible students." %}</p>{% endfor %}
       </div>
     </details>
@@ -49,6 +69,9 @@
     <p>{% if assessment.mode == "group" %}{% translate "Add a group to start entering group scores." %}{% else %}{% translate "No eligible students." %}{% endif %}</p>
   {% endif %}
   <div class="save-bar">
+    {% if form.mark_rows %}
+      <button type="button" class="secondary" data-next-score hidden>{% translate "Next score" %}</button>
+    {% endif %}
     <button {% if conflict %}disabled{% endif %}>{% translate "Save draft" %}</button>
     <span data-save-status aria-live="polite"></span>
   </div>

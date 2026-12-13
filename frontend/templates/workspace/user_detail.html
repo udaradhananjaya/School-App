@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<a href="{% url 'users' %}">{% translate "Users" %}</a>
+<div class="summary-header">
+  <h1>{{ member.get_username }}</h1>
+  <div class="actions">
+    {% if not protected %}<a class="action" href="{% url 'user-edit' school.id member.id %}">{% translate "Manage staff access" %}</a>{% endif %}
+    {% if can_delete %}<a class="action danger" href="{% url 'user-delete' school.id member.id %}">{% translate "Delete staff user" %}</a>{% endif %}
+  </div>
+</div>
+<section class="panel">
+  <h2>{% translate "Staff profile" %}</h2>
+  <dl class="profile-details">
+    <dt>{% translate "Name" %}</dt><dd>{{ member.get_full_name|default:"—" }}</dd>
+    <dt>{% translate "School" %}</dt><dd>{{ school.name }}</dd>
+    <dt>{% translate "Status" %}</dt><dd>{% if member.is_active %}{% translate "Active" %}{% else %}{% translate "Inactive" %}{% endif %}</dd>
+    {% if protected %}<dt>{% translate "Access" %}</dt><dd>{% translate "Protected account" %}</dd>{% endif %}
+    {% if show_private %}
+      <dt>{% translate "Staff ID number" %}</dt><dd>{{ member.staff_id_number|default:"—" }}</dd>
+      <dt>{% translate "Phone number" %}</dt><dd>{{ member.phone_number|default:"—" }}</dd>
+      <dt>{% translate "Address" %}</dt><dd>{{ member.address|default:"—"|linebreaksbr }}</dd>
+    {% endif %}
+  </dl>
+</section>
+<section class="panel">
+  <h2>{% translate "Primary class assignments" %}</h2>
+  <ul class="items">{% for row in class_assignments %}
+    <li><a href="{% url 'class-detail' row.pk %}">{{ row.label }} · {{ row.year.label }}</a></li>
+  {% empty %}<li>{% translate "No primary class assignments." %}</li>{% endfor %}</ul>
+</section>
+<section class="panel">
+  <h2>{% translate "Subject teaching assignments" %}</h2>
+  {% include "workspace/offering_links.html" %}
+</section>
+{% endblock %}

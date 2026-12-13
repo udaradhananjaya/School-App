@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{% translate "Activity log" %}</h1>
+{% url 'activity-log' as clear_url %}
+{% include "workspace/table_filters.html" with hide_sort=True %}
+<section class="panel">
+  <div class="table-scroll"><table>
+    <thead><tr>
+      <th scope="col">{% translate "Time" %}</th>
+      <th scope="col">{% translate "Actor" %}</th>
+      <th scope="col">{% translate "School" %}</th>
+      <th scope="col">{% translate "Action" %}</th>
+      <th scope="col">{% translate "Outcome" %}</th>
+      <th scope="col">{% translate "Details" %}</th>
+    </tr></thead>
+    <tbody>{% for row in rows %}{% with event=row.event %}
+      <tr>
+        <td><time class="audit-time" datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|date:"j M Y" }} <small>{{ event.created_at|date:"H:i:s" }}</small></time></td>
+        <th scope="row">{{ event.actor.get_full_name|default:event.actor.username|default:"—" }}
+          {% if event.actor.get_full_name %}<small class="audit-secondary">{{ event.actor.username }}</small>{% endif %}
+        </th>
+        <td>{{ event.school.name }}</td>
+        <td>{{ row.action }}
+          {% if row.target %}<small class="audit-secondary">{{ row.target }}</small>{% endif %}
+          {% if row.summary %}<small class="audit-secondary">{{ row.summary }}</small>{% endif %}
+        </td>
+        <td><span class="audit-outcome audit-{{ row.tone }}">{{ row.outcome }}</span></td>
+        <td>
+          {% if event.method or event.entity_id or row.raw_details %}
+          <details class="audit-details">
+            <summary>{% translate "Technical details" %}</summary>
+            {% if event.method %}<div>{{ event.method }} {{ event.route }} · {{ event.status_code }}</div>{% endif %}
+            {% if event.entity_id %}<div>{% translate "Record ID" %}: {{ event.entity_id }}</div>{% endif %}
+            {% if row.raw_details %}<pre>{{ row.raw_details }}</pre>{% endif %}
+          </details>
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+    {% endwith %}{% empty %}<tr><td colspan="6">{% translate "No matching events." %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% if page.paginator.num_pages > 1 %}
+<nav class="actions" aria-label="{% translate 'Log pages' %}">
+  {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">{% translate "Previous" %}</a>{% endif %}
+  {% blocktranslate with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}
+  {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">{% translate "Next" %}</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
