@@ -192,6 +192,11 @@ def result_label(event):
 
 def business_summary(event):
     details = event.details
+    if event.action == "subject_saved" and "code_before" in details and "code_after" in details:
+        return _("Code changed from %(before)s to %(after)s") % {
+            "before": details["code_before"],
+            "after": details["code_after"],
+        }
     if event.action == "draft_saved":
         marks = len(details.get("marks", {}))
         members = len(details.get("membership", {}))

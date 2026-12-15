@@ -25,3 +25,6 @@
 - Start the TailAdmin HTML redesign with the shared shell, dashboard, and sign-in, backed by a reproducible local CSS build.
 - Show plain-language audit actions, record names and outcomes while keeping the raw diagnostics expandable.
 - Rename the app School Management System and use a theme-aware graduation cap logo with a fixed-color favicon.
+- Allow principals to change subject codes without disturbing assignments or historical marks.
+- Add Sinhala as a selectable teaching medium without changing existing classes.
+- Offer a rolling six-year class catalogue and grades 6–13, and store class sections in uppercase.

@@ -2,6 +2,7 @@ from io import StringIO
 from unittest.mock import patch
 
 from apps.academics.models import (
+    AcademicYear,
     ClassAssignment,
     Offering,
     School,
@@ -18,6 +19,7 @@ from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.test import Client, TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 
 class WorkspaceTests(TestCase):
@@ -188,6 +190,60 @@ class WorkspaceTests(TestCase):
             ],
         )
 
+    def test_class_catalogue_options_are_rolling_and_materialised_only_on_save(self):
+        current = timezone.localdate().year
+        future = current + 5
+        add = reverse("class-create", args=[self.school.pk])
+        response = self.client.get(add)
+        self.assertContains(response, f'value="year:{future}"')
+        self.assertContains(response, 'value="grade:13"')
+        self.assertFalse(
+            AcademicYear.objects.filter(school=self.school, label=str(future)).exists()
+        )
+        values = {
+            "year": f"year:{future}",
+            "grade": "grade:13",
+            "section": "aB",
+            "medium": self.school_class.medium_id,
+        }
+        self.assertEqual(
+            self.client.post(add, values | {"year": f"year:{future + 1}"}).status_code, 422
+        )
+        self.assertEqual(self.client.post(add, values).status_code, 302)
+        row = SchoolClass.objects.get(year__label=str(future), grade__level=13)
+        self.assertEqual(row.section, "AB")
+        self.assertCountEqual(row.year.term_set.values_list("number", flat=True), [1, 2, 3])
+        edit = reverse("class-edit", args=[self.school.pk, row.pk])
+        self.assertContains(self.client.get(edit), 'value="grade:12"')
+        self.assertEqual(
+            self.client.post(edit, values | {"year": row.year_id, "grade": "grade:12"}).status_code,
+            302,
+        )
+        row.refresh_from_db()
+        self.assertEqual(row.grade.level, 12)
+
+        protected = reverse("class-edit", args=[self.school.pk, self.school_class.pk])
+        response = self.client.get(protected)
+        self.assertTrue(response.context["form"].fields["year"].disabled)
+        self.assertTrue(response.context["form"].fields["grade"].disabled)
+        self.assertIn("13", dict(response.context["form"].fields["grade"].choices).values())
+        self.assertEqual(self.client.post(protected, values | {"section": "a"}).status_code, 302)
+        self.school_class.refresh_from_db()
+        self.assertEqual(
+            (
+                self.school_class.year.label,
+                self.school_class.grade.level,
+                self.school_class.section,
+            ),
+            ("2027", 6, "A"),
+        )
+        duplicate = values | {
+            "year": self.school_class.year_id,
+            "grade": self.school_class.grade_id,
+            "section": "a",
+        }
+        self.assertEqual(self.client.post(add, duplicate).status_code, 422)
+
     def test_subject_creation_class_creation_and_scope(self):
         add_subject = reverse("subject-create", args=[self.school.pk])
         payload = {"code": "practice", "name_en": "Practice", "name_si": "පුහුණුව"}
@@ -197,13 +253,28 @@ class WorkspaceTests(TestCase):
         self.assertEqual(
             self.client.post(
                 reverse("subject-edit", args=[self.school.pk, subject.pk]),
-                payload | {"code": "not-changed", "name_en": "Updated practice"},
+                payload | {"code": "practice-updated", "name_en": "Updated practice"},
             ).status_code,
             302,
         )
         subject.refresh_from_db()
-        self.assertEqual(subject.code, "practice")
+        self.assertEqual(subject.code, "practice-updated")
         self.assertEqual(subject.name_en, "Updated practice")
+        self.assertEqual(
+            AuditEvent.objects.get(
+                action="subject_saved",
+                entity_id=subject.pk,
+                details__code_before="practice",
+            ).details["code_after"],
+            "practice-updated",
+        )
+        self.assertEqual(
+            self.client.post(
+                reverse("subject-edit", args=[self.school.pk, subject.pk]),
+                payload | {"code": "mathematics"},
+            ).status_code,
+            422,
+        )
         self.assertEqual(
             self.client.get(
                 reverse("subject-edit", args=[self.school.pk, self.foreign_subject.pk]),
@@ -282,6 +353,29 @@ class WorkspaceTests(TestCase):
         response = self.client.get(students, {"sort": "student", "direction": "desc"})
         self.assertContains(response, 'aria-sort="descending"')
         self.assertEqual(response.context["students"][0].student.display_id, "DEMO-041")
+
+    def test_renaming_demo_subject_code_preserves_fixture_links_when_reseeded(self):
+        subject = self.offering.subject
+        url = reverse("subject-edit", args=[self.school.pk, subject.pk])
+        payload = {"code": "MAT01", "name_en": subject.name_en, "name_si": subject.name_si}
+        self.client.force_login(self.teacher)
+        self.assertEqual(self.client.post(url, payload).status_code, 404)
+        self.client.force_login(self.principal)
+        self.assertEqual(self.client.post(url, payload).status_code, 302)
+        assignments = self.offering.subjectassignment_set.count()
+        assessment_ids = set(
+            Assessment.objects.filter(offering=self.offering).values_list("pk", flat=True)
+        )
+        call_command("seed_demo", stdout=StringIO())
+        subject.refresh_from_db()
+        self.assertEqual(subject.code, "MAT01")
+        self.assertFalse(Subject.objects.filter(school=self.school, code="mathematics").exists())
+        self.assertEqual(self.offering.subject_id, subject.pk)
+        self.assertEqual(self.offering.subjectassignment_set.count(), assignments)
+        self.assertEqual(
+            set(Assessment.objects.filter(offering=self.offering).values_list("pk", flat=True)),
+            assessment_ids,
+        )
 
     def test_subject_directory_groups_offerings_and_respects_scope_and_filters(self):
         other_class = SchoolClass.objects.create(

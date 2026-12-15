@@ -3,6 +3,7 @@ import uuid
 from django.conf import settings
 from django.db import models
 from django.db.models import F, Q
+from django.db.models.functions import Upper
 
 
 class UUIDModel(models.Model):
@@ -67,16 +68,31 @@ class SchoolClass(UUIDModel):
     def label(self):
         return f"{self.grade.level}{self.section}"
 
+    def has_linked_records(self):
+        return (
+            self.offering_set.exists()
+            or self.enrolment_set.exists()
+            or self.classassignment_set.exists()
+        )
+
+    def save(self, *args, **kwargs):
+        self.section = self.section.upper()
+        return super().save(*args, **kwargs)
+
     class Meta:
         constraints = [
             models.UniqueConstraint(
                 fields=["year", "grade", "section"], name="year_grade_section_unique"
-            )
+            ),
+            models.CheckConstraint(
+                condition=Q(section=Upper("section")), name="uppercase_class_section"
+            ),
         ]
 
 
 class Subject(UUIDModel):
     school = models.ForeignKey(School, on_delete=models.PROTECT)
+    demo_seed_key = models.CharField(max_length=32, null=True, editable=False, unique=True)
     code = models.SlugField()
     name_en = models.CharField(max_length=80)
     name_si = models.CharField(max_length=80)

@@ -8,6 +8,21 @@ msgstr ""
 msgid "School Management System"
 msgstr "පාසල් කළමනාකරණ පද්ධතිය"
 
+msgid "Code changed from %(before)s to %(after)s"
+msgstr "කේතය %(before)s සිට %(after)s දක්වා වෙනස් කරන ලදී"
+
+msgid "Locked because this class has linked records."
+msgstr "මෙම පන්තියට සම්බන්ධ සටහන් ඇති නිසා වෙනස් කළ නොහැක."
+
+msgid "Use at most 12 characters after capitalisation."
+msgstr "මහකුරු කළ පසු අක්ෂර 12 කට නොවැඩි විය යුතුය."
+
+msgid "This section already exists in the selected year and grade."
+msgstr "තෝරාගත් වර්ෂයේ සහ ශ්‍රේණියේ මෙම අංශය දැනටමත් ඇත."
+
+msgid "This class has linked records and cannot change year or grade."
+msgstr "මෙම පන්තියට සම්බන්ධ සටහන් ඇති බැවින් වර්ෂය හෝ ශ්‍රේණිය වෙනස් කළ නොහැක."
+
 msgid "Skip to content"
 msgstr "අන්තර්ගතයට යන්න"
 

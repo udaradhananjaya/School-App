@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import PasswordChangeForm, UserCreationForm
 from django.db.models import F
-from django.utils import translation
+from django.utils import timezone, translation
 from django.utils.translation import gettext_lazy as _
 
 from apps.academics.models import (
@@ -212,21 +212,23 @@ class SubjectForm(forms.ModelForm):
     def __init__(self, school, **kwargs):
         super().__init__(**kwargs)
         self.instance.school = school
-        self.fields["code"].disabled = not self.instance._state.adding
 
     def clean_code(self):
         code = self.cleaned_data["code"]
         if (
-            self.instance._state.adding
-            and Subject.objects.filter(school=self.instance.school, code=code).exists()
+            Subject.objects.filter(school=self.instance.school, code=code)
+            .exclude(pk=self.instance.pk)
+            .exists()
         ):
             raise forms.ValidationError(_("This subject code already exists at this school."))
         return code
 
 
-class SchoolClassForm(forms.ModelForm):
-    year = forms.ModelChoiceField(queryset=AcademicYear.objects.none(), label=_("Academic year"))
-    grade = forms.ModelChoiceField(queryset=Grade.objects.none(), label=_("Grade"))
+class SchoolClassForm(forms.Form):
+    year = forms.ChoiceField(label=_("Academic year"))
+    grade = forms.ChoiceField(label=_("Grade"))
+    section = forms.CharField(max_length=12, label=_("Section"))
+    medium = NamedChoice(queryset=TeachingMedium.objects.all(), label=_("Teaching medium"))
     subjects = SubjectChoices(
         queryset=Subject.objects.none(),
         required=False,
@@ -235,24 +237,71 @@ class SchoolClassForm(forms.ModelForm):
         help_text=_("Existing offerings are kept to preserve enrolments and marks."),
     )
 
-    class Meta:
-        model = SchoolClass
-        fields = ["year", "grade", "section", "medium"]
-        field_classes = {"medium": NamedChoice}
-        labels = {"section": _("Section"), "medium": _("Teaching medium")}
-
-    def __init__(self, school, **kwargs):
+    def __init__(self, school, *, instance=None, **kwargs):
         super().__init__(**kwargs)
-        editing = not self.instance._state.adding
-        self.fields["year"].queryset = AcademicYear.objects.filter(school=school).order_by("-label")
-        self.fields["year"].label_from_instance = lambda row: row.label
-        self.fields["grade"].queryset = Grade.objects.filter(school=school).order_by("level")
-        self.fields["grade"].label_from_instance = lambda row: str(row.level)
-        self.fields["year"].disabled = self.fields["grade"].disabled = editing
+        self.instance = instance
+        current_year = timezone.localdate().year
+        years = {row.label: row for row in AcademicYear.objects.filter(school=school)}
+        grades = {row.level: row for row in Grade.objects.filter(school=school)}
+        for year in range(current_year, current_year + 6):
+            years.setdefault(str(year), year)
+        for level in range(6, 14):
+            grades.setdefault(level, level)
+        self.years = {
+            str(row.pk) if isinstance(row, AcademicYear) else f"year:{row}": row
+            for _, row in sorted(years.items(), reverse=True)
+        }
+        self.grades = {
+            str(row.pk) if isinstance(row, Grade) else f"grade:{row}": row
+            for _, row in sorted(grades.items())
+        }
+        self.fields["year"].choices = [("", "---------")] + [
+            (key, row.label if isinstance(row, AcademicYear) else str(row))
+            for key, row in self.years.items()
+        ]
+        self.fields["grade"].choices = [("", "---------")] + [
+            (key, str(row.level if isinstance(row, Grade) else row))
+            for key, row in self.grades.items()
+        ]
         subjects = Subject.objects.filter(school=school)
-        if editing:
-            subjects = subjects.exclude(offering__school_class=self.instance)
+        if instance:
+            self.initial.update(
+                year=str(instance.year_id),
+                grade=str(instance.grade_id),
+                section=instance.section,
+                medium=instance.medium_id,
+            )
+            if instance.has_linked_records():
+                for key in ("year", "grade"):
+                    self.fields[key].disabled = True
+                    self.fields[key].help_text = _("Locked because this class has linked records.")
+            subjects = subjects.exclude(offering__school_class=instance)
         self.fields["subjects"].queryset = subjects.order_by("name_en")
+
+    def clean_year(self):
+        return self.years[self.cleaned_data["year"]]
+
+    def clean_grade(self):
+        return self.grades[self.cleaned_data["grade"]]
+
+    def clean_section(self):
+        section = self.cleaned_data["section"].upper()
+        if len(section) > self.fields["section"].max_length:
+            raise forms.ValidationError(_("Use at most 12 characters after capitalisation."))
+        return section
+
+    def clean(self):
+        values = super().clean()
+        year, grade, section = (values.get(key) for key in ("year", "grade", "section"))
+        if isinstance(year, AcademicYear) and isinstance(grade, Grade) and section:
+            duplicate = SchoolClass.objects.filter(year=year, grade=grade, section=section)
+            if self.instance:
+                duplicate = duplicate.exclude(pk=self.instance.pk)
+            if duplicate.exists():
+                self.add_error(
+                    "section", _("This section already exists in the selected year and grade.")
+                )
+        return values
 
 
 class EnrolmentForm(forms.Form):

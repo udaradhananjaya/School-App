@@ -1,9 +1,20 @@
+from datetime import date
+
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
-from apps.academics.models import ClassAssignment, Offering, SchoolClass, SubjectAssignment
+from apps.academics.models import (
+    AcademicYear,
+    ClassAssignment,
+    Grade,
+    Offering,
+    SchoolClass,
+    Subject,
+    SubjectAssignment,
+    Term,
+)
 from apps.academics.selectors import principal_schools, visible_classes
 from apps.accounts.models import SchoolRole, User
 from apps.audit.models import AuditEvent
@@ -21,16 +32,53 @@ def audit(school, actor, entity, action, details=None):
 
 
 def save_class(actor, school, form):
-    school_class = form.save()
-    for subject in form.cleaned_data["subjects"]:
+    values = form.cleaned_data
+    year, grade = values["year"], values["grade"]
+    if isinstance(year, int):
+        year, created = AcademicYear.objects.get_or_create(
+            school=school,
+            label=str(year),
+            defaults={"starts_on": date(year, 1, 1), "ends_on": date(year, 12, 31)},
+        )
+        if created:
+            Term.objects.bulk_create([Term(year=year, number=number) for number in range(1, 4)])
+    if isinstance(grade, int):
+        grade, _ = Grade.objects.get_or_create(school=school, level=grade)
+
+    school_class = SchoolClass()
+    if form.instance:
+        school_class = SchoolClass.objects.select_for_update().get(pk=form.instance.pk)
+        if (school_class.year_id, school_class.grade_id) != (
+            year.pk,
+            grade.pk,
+        ) and school_class.has_linked_records():
+            raise ValidationError(
+                _("This class has linked records and cannot change year or grade.")
+            )
+    school_class.year = year
+    school_class.grade = grade
+    school_class.section = values["section"]
+    school_class.medium = values["medium"]
+    school_class.save()
+    for subject in values["subjects"]:
         Offering.objects.get_or_create(school_class=school_class, subject=subject)
     audit(school, actor, school_class, "class_saved")
     return school_class
 
 
 def save_subject(actor, school, form):
+    previous_code = None
+    if not form.instance._state.adding:
+        previous_code = (
+            Subject.objects.select_for_update()
+            .values_list("code", flat=True)
+            .get(pk=form.instance.pk)
+        )
     subject = form.save()
-    audit(school, actor, subject, "subject_saved")
+    details = {}
+    if previous_code is not None and previous_code != subject.code:
+        details = {"code_before": previous_code, "code_after": subject.code}
+    audit(school, actor, subject, "subject_saved", details)
     return subject
 
 

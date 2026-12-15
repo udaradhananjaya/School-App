@@ -211,6 +211,15 @@ Security baseline: HTTPS, secure HttpOnly/SameSite cookies, CSRF, password hashi
 
 Offline (later unless reprioritised): cache app shell without personal data by default. Only school-approved devices may cache explicitly authorised roster/marks. Use minimal records, bounded expiry, local purge on logout and clear pending status. Browser storage is not a secure vault; remote revocation cannot guarantee deletion while offline. Confirm threat model and device policy. Sync via idempotent operation IDs, server-side reauthorisation, revision checks and explicit conflict resolution; never silently overwrite. No offline finalisation. Do not promise complete offline operation or offline parent access without approval.
 
+### Home-server pilot workflow
+
+The home server is a separate deployment for synthetic data only. This workflow does not authorise production hosting or the transfer of real school records.
+
+1. **Develop locally.** Use a separate development checkout, database and environment. Run the relevant tests, build and migration checks, then commit and push only authorised code and synthetic fixtures to GitHub. Never copy the development database, environment files or credentials into Git or onto the pilot as part of an update.
+2. **Run the pilot independently.** Deploy a tested commit with a production-grade Django application server, static assets and persistent PostgreSQL storage. Keep secrets and backups outside the checkout. The existing Compose file covers PostgreSQL only; an app service and HTTPS-aware Django settings are still needed. Use private Tailscale Serve, not Funnel or router port forwarding. Restrict access to named testers and keep Django sign-in and object permissions enabled.
+3. **Deploy deliberately.** A GitHub push does not automatically deploy. Connect over authorised SSH, record the currently deployed revision, back up the pilot database, and deploy the selected commit with locked dependencies and compiled assets. Apply migrations, restart the service, and check sign-in, scoped access and a synthetic save through the private HTTPS URL. Keep the previous release available; reverting code alone does not undo database migrations. Verify a backup can be restored before relying on it for rollback.
+4. **Keep production separate.** Obtain explicit school approval for home hosting and remote access before storing real records. The hosting, privacy, backup and retention gates above still apply.
+
 ## 10. Implementation roadmap — proposed, not delivery guarantee
 
 | Dates | Milestone | Exit gate |

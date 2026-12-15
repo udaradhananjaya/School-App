@@ -23,13 +23,17 @@ JSON reads return `401 authentication_required` without a session and `404 not_f
 
 Prototype assignments and enrolments use active flags; no dated assignment lifecycle is exposed. A principal can transfer a synthetic student between sections in the same school, grade and academic year. The new enrolment links to the inactive source via `previous_enrolment`; active source subjects transfer only when the destination offers the same subject ID. Old subject enrolments, assessment snapshots and marks remain linked to the original class. Transfer does not backfill destination activities or apply term aggregation rules. Class and subject management preserve referenced offerings, and withdrawn students keep their historical assessment snapshot. The `member` school role records school membership for account management and grants no academic access by itself. A group member is a roster participant with an optional assessment-specific group. Once a group is scored, membership is sealed even if its current score is later cleared. Group and student marks are separate tables.
 
-The staff workspace adds HTML routes under `/profile/`, `/classes/`, `/subjects/`, `/students/`, and `/users/`. Management writes are transactional, CSRF-protected, and scoped independently of the navigation. Renaming a subject's bilingual labels does not change its code; changing a class does not move it to another academic year or grade.
+The staff workspace adds HTML routes under `/profile/`, `/classes/`, `/subjects/`, `/students/`, and `/users/`. Management writes are transactional, CSRF-protected, and scoped independently of the navigation. Principals may change subject codes, which remain unique per school. Offerings, enrolments, and marks use the stable subject UUID; the demo seed uses its own non-editable fixture key rather than the code.
+
+Class forms offer the current Colombo calendar year plus five future years and grades 6–13, together with existing catalogue entries. Missing catalogue rows are created only when a valid class form is saved. A new year uses provisional calendar-year boundaries and three numbered terms, not a school-approved term calendar. Year and grade can be corrected for an empty class, but lock once it has offerings, enrolments or a teacher assignment. Class sections are saved in uppercase and remain unique within year and grade.
 
 The staff user stores optional self-service address, phone number and staff ID fields, plus a profile-setup flag. The migration leaves previously signed-in accounts out of onboarding; staff who have not signed in yet are prompted to review their profile. The flag clears when the owner saves the profile.
 
 A nullable deletion timestamp identifies archived staff accounts. The archive operation removes active assignments and sign-in access without dropping foreign keys to assessments, assignments, or audit actors. Unused staff may be hard-deleted; their removal audit retains only the target UUID and actor, not profile details.
 
 The class directory counts only offerings visible to the signed-in user. Active student counts appear only for principals and class teachers with roster access, and count active class enrolments rather than subject enrolments.
+
+Sinhala is available in the teaching-medium catalogue through a data migration. Existing class mediums are unchanged; an authorised principal chooses a class's medium explicitly.
 
 Theme and accent preferences are stored on the signed-in user's account. They default to the device theme and the app's theme-specific accent and can be saved from Settings.
 

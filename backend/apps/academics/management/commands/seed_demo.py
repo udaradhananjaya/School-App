@@ -94,8 +94,9 @@ class Command(BaseCommand):
             )
             subject, _ = Subject.objects.get_or_create(
                 school=school,
-                code="mathematics",
+                demo_seed_key="grade6-mathematics",
                 defaults={
+                    "code": "mathematics",
                     "name_en": "Mathematics",
                     "name_si": "ගණිතය",
                 },
