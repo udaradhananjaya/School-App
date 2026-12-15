@@ -2,6 +2,7 @@
 
 ## Unreleased — Phase 1
 
+- Add a separate synthetic-data pilot stack with PostgreSQL, Gunicorn, HTTPS session settings and a Tailscale identity allowlist in front of Django sign-in.
 - Establish synthetic-only local development, verification commands and the January MVP decision gates.
 - Add session sign-in, scoped class and subject views, UUID academic and enrolment records, and a repeatable 40-student Grade 6A Mathematics seed.
 - Add synthetic activity creation, atomic individual and group draft entry, revision conflicts and draft auditing.

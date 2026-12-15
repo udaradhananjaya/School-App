@@ -1,0 +1,17 @@
+**
+!backend/
+!backend/apps/
+!backend/apps/**
+!backend/config/
+!backend/config/**
+!backend/manage.py
+!backend/requirements*.lock
+!frontend/
+!frontend/static/
+!frontend/static/**
+!frontend/templates/
+!frontend/templates/**
+!frontend/locales/
+!frontend/locales/**
+**/__pycache__/
+**/.env*

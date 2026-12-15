@@ -9,3 +9,4 @@ node_modules/
 *.xlsx
 *.dump
 *.bak
+/collected-static/

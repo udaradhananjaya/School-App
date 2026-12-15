@@ -1,6 +1,6 @@
 # Security and deployment boundaries
 
-The prototype runs on loopback for synthetic use only. Do not expose Django's development server or load real records.
+The prototype runs on loopback for synthetic use only. The separate [home-server pilot](PILOT.md) uses HTTPS Tailscale Serve, a per-identity allowlist and separate Django sign-in. Do not expose Django's development server or load real records.
 
 - Django password hashes, server-side sessions, HttpOnly session cookies, CSRF enforcement and authenticated no-store responses. No public signup, API token, parent access or admin UI.
 - Deny by default. Scope reads by assigned offering, assigned class or principal school role. Only a subject-assigned actor may mutate marks. Validate posted row keys against the assessment snapshot. Never use Django's superuser flag as an academic permission.
@@ -10,4 +10,4 @@ The prototype runs on loopback for synthetic use only. Do not expose Django's de
 - On staff creation, principals may require a password change at first sign-in. The option is off by default. When enabled, HTML and API access remain blocked until the temporary password is replaced.
 - Staff address, phone number and staff ID are optional self-service fields. In the prototype use synthetic details only. These fields are visible to the owner and on a school principal's detail view for manageable accounts belonging exclusively to that school. They are not searchable or included in directory listings, API responses, audit payloads or exports. New staff land on their profile until they save it, after any required password change.
 - Deletion requires a confirmed, CSRF-protected POST and a principal for the staff member's sole school. Protected or cross-school users cannot be deleted. Unused accounts are removed; accounts with historical links are archived, have their sign-in revoked, and retain academic and audit links. No expiry policy is implied.
-- Before deployment: approved privacy/retention/hosting and review permissions, environment-owned secrets, HTTPS and secure cookie settings, login throttling, operational access review, PostgreSQL concurrency verification, production settings, approved backup/restore, and staff acceptance. No automated deletion or publication is implemented.
+- Before production deployment: approved privacy/retention/hosting and review permissions, environment-owned secrets, HTTPS and secure cookie settings, login throttling, operational access review, PostgreSQL concurrency verification, production settings, approved backup/restore, and staff acceptance. No automated deletion or publication is implemented.

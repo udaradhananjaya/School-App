@@ -92,3 +92,7 @@ The smoke test uses a temporary database and password. Set `SCHOOL_TEST_BROWSER=
 ## Optional PostgreSQL
 
 With Docker Compose installed, set a locally generated `DB_PASSWORD` in your shell, then run `docker compose up -d db`. Set `DB_NAME=school_demo`, `DB_USER=school_demo`, `DB_HOST=127.0.0.1` and optionally `DB_PORT=5432` in that same shell before running the Django commands. With PostgreSQL, use a local development account allowed to create a separate test database, and never point these commands at a school database.
+
+## Home-server pilot
+
+See the [pilot runbook](docs/PILOT.md) for the separate, synthetic-only HTTPS deployment. It does not replace local development.

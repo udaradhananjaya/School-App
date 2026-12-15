@@ -1,0 +1,36 @@
+name: school-pilot
+
+services:
+  app:
+    image: school-pilot:${PILOT_IMAGE_TAG:?Set the release tag}
+    build:
+      context: .
+      dockerfile: Dockerfile.pilot
+    env_file: ${PILOT_ENV_FILE:?Set the absolute path to the private env file}
+    environment:
+      DB_HOST: db
+    ports:
+      - "127.0.0.1:18080:8000"
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+  db:
+    image: postgres:17.10
+    environment:
+      POSTGRES_DB: ${DB_NAME:?Set the database name}
+      POSTGRES_USER: ${DB_USER:?Set the database user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set the database password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  pgdata:

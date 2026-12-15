@@ -79,5 +79,6 @@ TIME_ZONE = "Asia/Colombo"
 USE_TZ = True
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [PROJECT_DIR / "frontend" / "static"]
+STATIC_ROOT = PROJECT_DIR / "collected-static"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 4000
