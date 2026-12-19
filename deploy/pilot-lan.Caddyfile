@@ -1,0 +1,19 @@
+{
+	admin off
+	auto_https disable_redirects
+	default_sni {$SCHOOL_PILOT_LAN_IP}
+	skip_install_trust
+}
+
+https://{$SCHOOL_PILOT_LAN_IP}:8444 {
+	tls internal
+
+	@lan remote_ip {$SCHOOL_PILOT_LAN_SUBNET}
+	handle @lan {
+		reverse_proxy lan-app:8000
+	}
+
+	handle {
+		respond "Home network access only." 403
+	}
+}

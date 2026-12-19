@@ -4,11 +4,34 @@ This deployment is for synthetic data only. It has its own Docker Compose projec
 
 ## Private access
 
-The app publishes only to `127.0.0.1:18080` on the server; PostgreSQL has no host port. Use HTTPS Tailscale Serve, not Funnel, HTTP Serve, or LAN ingress. The app relies on Serve to replace the Tailscale login and HTTPS forwarding headers. Never expose the backend directly or put an untrusted proxy in front. Use a current Docker Engine that enforces loopback-only publishing.
+The Tailscale app publishes only to `127.0.0.1:18080` on the server; PostgreSQL has no host port. Use HTTPS Tailscale Serve, not Funnel or HTTP Serve. The app relies on Serve to replace the Tailscale login and HTTPS forwarding headers. Never expose the backend directly or put an untrusted proxy in front. Use a current Docker Engine that enforces loopback-only publishing.
 
 Configure the pilot Tailscale login names in `SCHOOL_PILOT_LOGINS` (comma-separated). Missing or unlisted identities get a 403 before any page or static file is served. An allowed identity still needs its own Django login and is subject to school roles and permissions. The app allowlist doesn't change network access to other services.
 
 Enable HTTPS certificates in the tailnet that owns the server. For a tester on a different tailnet, share only the pilot machine and have them accept using their allowlisted login. In the server owner's tailnet access policy, grant the tester TCP `8443` to the server's Tailscale IP. Review existing wildcard rules before sharing: a narrow grant does not override a broader one. Don't grant access to SSH or other services for pilot testing. Open the private URL shown by `tailscale serve status` while connected to Tailscale.
+
+## Optional LAN access
+
+Use the separate [LAN Compose overlay](../compose.pilot-lan.yaml) on a trusted home network only. It runs a second Django instance against the **same** PostgreSQL database and release code. Caddy listens on the server's LAN IP at TCP 8444 and only forwards requests from the configured home subnet. Django still requires staff sign-in and applies the same roles. The two URLs have separate browser sessions; sign in on each as needed.
+
+Create a private `~/school-pilot/pilot-lan.env` with `SCHOOL_PILOT_LAN_IP` (server LAN IPv4) and `SCHOOL_PILOT_LAN_SUBNET` (trusted IPv4 subnet in CIDR notation). Keep the server's LAN IP reserved, and do not forward the port on the router. From the release directory:
+
+```sh
+lan() { docker compose --env-file "$HOME/school-pilot/pilot.env" \
+  --env-file "$HOME/school-pilot/pilot-lan.env" \
+  -f compose.pilot.yaml -f compose.pilot-lan.yaml "$@"; }
+lan up -d --build lan-app lan-proxy
+```
+
+Export **only the public root certificate** from Caddy's persistent storage, and install it as trusted on the two pilot devices. Transfer it over a trusted channel such as SSH; never copy its private key or bypass browser certificate warnings.
+
+```sh
+umask 077
+lan cp lan-proxy:/data/caddy/pki/authorities/local/root.crt "$HOME/school-pilot/lan-root.crt"
+openssl x509 -in "$HOME/school-pilot/lan-root.crt" -noout -fingerprint -sha256
+```
+
+Open `https://<server LAN IPv4>:8444` with Tailscale off. On later releases, build and update both app instances from the same revision. Back up the database before migrations; stop writes on both instances if a consistent rollback point is required.
 
 ## Staff accounts
 

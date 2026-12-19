@@ -1,0 +1,33 @@
+services:
+  lan-app:
+    image: school-pilot-lan:${PILOT_IMAGE_TAG:?Set the release tag}
+    build:
+      context: .
+      dockerfile: Dockerfile.pilot
+    env_file: ${PILOT_ENV_FILE:?Set the absolute path to the private env file}
+    environment:
+      DB_HOST: db
+      DJANGO_SETTINGS_MODULE: config.pilot_lan_settings
+      SCHOOL_PILOT_LAN_IP: ${SCHOOL_PILOT_LAN_IP:?Set the server LAN IPv4 address}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+  lan-proxy:
+    image: caddy:2.11-alpine
+    environment:
+      SCHOOL_PILOT_LAN_IP: ${SCHOOL_PILOT_LAN_IP:?Set the server LAN IPv4 address}
+      SCHOOL_PILOT_LAN_SUBNET: ${SCHOOL_PILOT_LAN_SUBNET:?Set the trusted LAN subnet}
+    ports:
+      - "${SCHOOL_PILOT_LAN_IP}:8444:8444"
+    volumes:
+      - ./deploy/pilot-lan.Caddyfile:/etc/caddy/Caddyfile:ro
+      - lan_caddy_data:/data
+    restart: unless-stopped
+    depends_on:
+      - lan-app
+
+volumes:
+  lan_caddy_data:
