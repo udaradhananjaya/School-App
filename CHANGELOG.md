@@ -2,6 +2,7 @@
 
 ## Unreleased — Phase 1
 
+- Add a pull-based pilot release workflow with preflight tests, migration backups, and checks on both HTTPS routes.
 - Add optional LAN HTTPS access to the same synthetic pilot database, without changing Tailscale access.
 - Add a separate synthetic-data pilot stack with PostgreSQL, Gunicorn, HTTPS session settings and a Tailscale identity allowlist in front of Django sign-in.
 - Establish synthetic-only local development, verification commands and the January MVP decision gates.

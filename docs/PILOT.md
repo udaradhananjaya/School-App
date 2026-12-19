@@ -67,6 +67,30 @@ Check HTTPS sign-in, a disallowed identity, static assets, teacher and principal
 
 Jarvis's first deployment stored its generated bootstrap passwords in a mode-`0600` `initial-logins.txt` outside the release directory. Read it only from a private SSH session. Both users must choose a new password at first sign-in. Remove the bootstrap file once both credentials have been replaced.
 
+## Promote a release from GitHub
+
+Jarvis checks the GitHub `pilot` branch every five minutes. A push to `main` does not deploy. To promote the current remote `main` after reviewing and testing it:
+
+```sh
+git fetch origin main
+git push origin refs/remotes/origin/main:refs/heads/pilot
+```
+
+The server uses outbound HTTPS only. The checked-in [updater](../deploy/update-pilot.sh) is installed separately on Jarvis as `~/school-pilot/update-pilot.sh`; a deploy does not replace its own scheduler or updater. The host account runs it from cron, with output tagged `school-pilot-update` in the journal. A single lock prevents overlapping runs. Run the installed script directly to check immediately, or inspect `readlink ~/school-pilot/current` to see the deployed revision.
+
+```sh
+readlink ~/school-pilot/current
+journalctl -t school-pilot-update -n 80 --no-pager
+```
+
+To reproduce the scheduler on a host with a working dual-route pilot, maintain a bare Git repository at `~/school-pilot/source.git` with `origin` pointing to the public GitHub repository. Set `~/school-pilot/current` to a relative symlink like `releases/<running-image-tag>` for the verified running release. Ensure the parent has private environment files and a `backups/` directory. Install the reviewed updater as mode `0700` under that host account, run it once and verify both routes, then add this entry with `crontab -e` (keep unrelated entries):
+
+```cron
+*/5 * * * * /usr/bin/systemd-cat -t school-pilot-update "$HOME/school-pilot/update-pilot.sh"
+```
+
+The updater builds both images and runs Django checks and the PostgreSQL test suite before stopping either web instance. It backs up the database before schema changes, updates both instances, and checks both private HTTPS routes. A failed code-only switch restarts the previous images. A failure after migrations start stops the web instances and blocks further automatic updates until an operator checks the backup and schema. The failed candidate is not retried every five minutes. For a resolved failure with no schema changes, remove `failed-revision` to retry the same commit; for schema changes, follow the recovery marker and restore procedure before clearing it.
+
 ## Backup and rollback
 
 Quiesce app writes before the pre-migration backup if a consistent rollback point is required. Keep the previous app image and review migration reversibility before changing releases. Create the dump with restrictive permissions:

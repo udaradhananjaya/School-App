@@ -95,4 +95,13 @@ With Docker Compose installed, set a locally generated `DB_PASSWORD` in your she
 
 ## Home-server pilot
 
-See the [pilot runbook](docs/PILOT.md) for the separate, synthetic-only HTTPS deployment. It does not replace local development.
+The synthetic pilot has two HTTPS entry points: Tailscale and, optionally, the home LAN. They use the same accounts and PostgreSQL database, separate from local development.
+
+Push development work to `main` as usual. That does **not** update Jarvis. To publish the tested GitHub `main` revision to the pilot:
+
+```powershell
+git fetch origin main
+if ($LASTEXITCODE -eq 0) { git push origin refs/remotes/origin/main:refs/heads/pilot }
+```
+
+Jarvis polls `pilot` every five minutes, tests the candidate, backs up PostgreSQL before migrations, and checks both HTTPS routes after switching. See the [pilot runbook](docs/PILOT.md) for setup, logs, staff access, and rollback.
