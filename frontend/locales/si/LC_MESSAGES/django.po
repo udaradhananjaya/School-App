@@ -29,9 +29,6 @@ msgstr "අන්තර්ගතයට යන්න"
 msgid "Sign out"
 msgstr "ඉවත් වන්න"
 
-msgid "Synthetic data only · Not for school records"
-msgstr "කෘත්‍රිම දත්ත පමණි · පාසල් වාර්තා සඳහා නොවේ"
-
 msgid "Staff sign in"
 msgstr "කාර්ය මණ්ඩල පිවිසුම"
 
@@ -383,8 +380,57 @@ msgstr "වාසගම"
 msgid "Primary class assignments"
 msgstr "පන්ති භාර පැවරුම්"
 
+msgid "Filter choices"
+msgstr "විකල්ප පෙරන්න"
+
+msgid "No matching choices."
+msgstr "ගැළපෙන විකල්ප නැත."
+
+msgid "Primary class"
+msgstr "භාර පන්තිය"
+
+msgid "Primary class teacher"
+msgstr "පන්ති භාර ගුරුවරයා"
+
+msgid "You teach"
+msgstr "ඔබ උගන්වයි"
+
 msgid "Subject teaching assignments"
 msgstr "විෂය ඉගැන්වීමේ පැවරුම්"
+
+msgid "None assigned"
+msgstr "කිසිවක් පවරා නැත"
+
+msgid "Enabled"
+msgstr "සක්‍රියයි"
+
+msgid "Disabled"
+msgstr "අක්‍රියයි"
+
+msgid "Previous access was not recorded. Saved access:"
+msgstr "පෙර ප්‍රවේශය සටහන් කර නැත. සුරැකි ප්‍රවේශය:"
+
+msgid "Unavailable assignment"
+msgstr "පැවරුම නොමැත"
+
+#, python-format
+msgid "%(field)s: %(value)s"
+msgstr "%(field)s: %(value)s"
+
+#, python-format
+msgid "Account sign-in: %(value)s"
+msgstr "ගිණුමට පිවිසීම: %(value)s"
+
+#, python-format
+msgid "%(field)s: %(before)s → %(after)s"
+msgstr "%(field)s: %(before)s → %(after)s"
+
+#, python-format
+msgid "Account sign-in: %(before)s → %(after)s"
+msgstr "ගිණුමට පිවිසීම: %(before)s → %(after)s"
+
+msgid "No staff access changes."
+msgstr "කාර්ය මණ්ඩල ප්‍රවේශය වෙනස් වී නැත."
 
 msgid "Account can sign in"
 msgstr "ගිණුමෙන් පිවිසිය හැක"

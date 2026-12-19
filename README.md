@@ -18,6 +18,14 @@ python -m venv .venv
 
 Open <http://127.0.0.1:8000/>. The seed command prompts for a password on first creation; subsequent runs preserve the password and existing marks. Use login ID `demo-teacher`.
 
+For a larger local test fixture, initialise the demo with `seed_demo --with-admin`, then run:
+
+```powershell
+.venv/Scripts/python.exe backend/manage.py seed_test_school
+```
+
+This expands the existing synthetic SQLite school to 32 classes (Grades 6–13, sections A–D), with 20–30 active synthetic students per class and 12 subjects. The English/Sinhala class mixes and sample subject schedules are fixtures, not official curriculum rules. Where needed, demo students are transferred between sections without deleting prior enrolments or assessment history. Sign in as `demo-admin` to see the full school; teacher accounts retain their existing access.
+
 ### Test on a phone over Wi-Fi
 
 For synthetic data on a trusted LAN only, set the PC's LAN IPv4 in PowerShell and bind Django to that address:
@@ -59,7 +67,7 @@ npm.cmd run build
 Pop-Location
 ```
 
-The build scans the Django templates, omits Tailwind's reset, and writes the versioned stylesheet served by Django. Keep the generated CSS current with the templates.
+The build compiles the selected [Bootstrap 6 alpha](https://getbootstrap.com/docs/6.0/customize/sass/) components and scans the Django templates for the existing Tailwind utilities. Bootstrap styles cards, tables, assignment badges, and primary actions; the School App still controls its layout, themes, and JavaScript. The build omits both frameworks' resets. Both generated stylesheets are served locally by Django with versioned URLs. No CDN, Bootstrap JavaScript bundle, or Node runtime is needed on Jarvis. Keep the generated CSS current when changing the styles or templates.
 
 ## Checks
 

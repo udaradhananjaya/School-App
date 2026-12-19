@@ -5,7 +5,7 @@
 {% get_current_language as language %}
 <h1>{{ offering.school_class.label }} · {% if language == "si" %}{{ offering.subject.name_si }}{% else %}{{ offering.subject.name_en }}{% endif %}</h1>
 <p>{{ offering.school_class.year.label }}</p>
-<section class="panel">
+<section class="panel card">
   <div class="summary-header">
     <h2>{% translate "Activities" %}</h2>
     {% if can_create %}<a href="{% url 'assessment-create' offering.id %}">{% translate "New synthetic activity" %}</a>{% endif %}
@@ -18,7 +18,7 @@
   {% empty %}<li>{% translate "No activities yet." %}</li>{% endfor %}
   </ul>
 </section>
-<details class="panel">
+<details class="panel card">
   <summary>{% translate "Subject roster" %} ({{ roster|length }})</summary>
   <ul class="roster">{% for row in roster %}<li>{{ row.enrolment.student.display_id }}</li>{% endfor %}</ul>
 </details>

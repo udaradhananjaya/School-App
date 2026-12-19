@@ -9,7 +9,7 @@
     {% if can_delete %}<a class="action danger" href="{% url 'user-delete' school.id member.id %}">{% translate "Delete staff user" %}</a>{% endif %}
   </div>
 </div>
-<section class="panel">
+<section class="panel card">
   <h2>{% translate "Staff profile" %}</h2>
   <dl class="profile-details">
     <dt>{% translate "Name" %}</dt><dd>{{ member.get_full_name|default:"—" }}</dd>
@@ -23,13 +23,13 @@
     {% endif %}
   </dl>
 </section>
-<section class="panel">
+<section class="panel card">
   <h2>{% translate "Primary class assignments" %}</h2>
   <ul class="items">{% for row in class_assignments %}
     <li><a href="{% url 'class-detail' row.pk %}">{{ row.label }} · {{ row.year.label }}</a></li>
   {% empty %}<li>{% translate "No primary class assignments." %}</li>{% endfor %}</ul>
 </section>
-<section class="panel">
+<section class="panel card">
   <h2>{% translate "Subject teaching assignments" %}</h2>
   {% include "workspace/offering_links.html" %}
 </section>

@@ -10,8 +10,8 @@
 {% if request.GET.saved == "1" %}<p class="saved" role="status">{% translate "Staff account removed." %}</p>{% endif %}
 {% url 'users' as clear_url %}
 {% include "workspace/table_filters.html" %}
-<section class="panel">
-  <div class="table-scroll"><table>
+<section class="panel card">
+  <div class="table-scroll"><table class="table">
     <thead><tr>{% include "workspace/sortable_headers.html" %}</tr></thead>
     <tbody>{% for school, member, protected in staff_rows %}
       <tr>

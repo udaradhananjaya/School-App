@@ -3,6 +3,8 @@
 <ul class="items">{% for offering in offerings %}
   <li><a href="{% url 'offering' offering.id %}">
     {% if language == "si" %}{{ offering.subject.name_si }}{% else %}{{ offering.subject.name_en }}{% endif %}
-    <span>{{ offering.school_class.label }} · {{ offering.school_class.year.label }}</span>
+    <span>{% if show_teachers %}
+      {% for assignment in offering.active_teachers %}{{ assignment.user.get_full_name|default:assignment.user.username }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "Unassigned" %}{% endfor %}
+    {% else %}{{ offering.school_class.label }} · {{ offering.school_class.year.label }}{% endif %}</span>
   </a></li>
 {% empty %}<li>{% translate "No subject offerings yet." %}</li>{% endfor %}</ul>

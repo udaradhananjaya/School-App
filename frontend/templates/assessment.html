@@ -8,7 +8,7 @@
 {% if saved %}<p class="saved" role="status">{% translate "Draft saved." %}</p>{% endif %}
 
 {% if can_write %}
-<form method="post" class="panel" data-marks
+<form method="post" class="panel card" data-marks
       data-unsaved-message="{% translate 'Unsaved changes' %}">
   {% csrf_token %}
   {{ form.revision }}
@@ -51,7 +51,7 @@
   <h2>{% translate "Marks entry" %}</h2>
   {% if form.mark_rows %}
   <div class="table-scroll">
-  <table>
+  <table class="table">
     <thead><tr>
       <th scope="col">{% if assessment.mode == "group" %}{% translate "Group" %}{% else %}{% translate "Student" %}{% endif %}</th>
       <th scope="col">{% translate "Score" %}</th><th scope="col">{% translate "Status" %}</th>
@@ -72,13 +72,13 @@
     {% if form.mark_rows %}
       <button type="button" class="secondary" data-next-score hidden>{% translate "Next score" %}</button>
     {% endif %}
-    <button {% if conflict %}disabled{% endif %}>{% translate "Save draft" %}</button>
+    <button class="btn-solid app-primary" {% if conflict %}disabled{% endif %}>{% translate "Save draft" %}</button>
     <span data-save-status aria-live="polite"></span>
   </div>
 </form>
 {% endif %}
 
-<section class="panel">
+<section class="panel card">
   <div class="summary-header">
     <h2>{% translate "Provisional activity summary" %}</h2>
     <a href="{% url 'assessment-export' assessment.pk %}">{% translate "Download Excel" %}</a>
@@ -92,7 +92,7 @@
   <details>
     <summary>{% translate "View saved results" %}</summary>
     <div class="table-scroll">
-    <table>
+    <table class="table">
       <thead><tr>
         <th scope="col">{% if assessment.mode == "group" %}{% translate "Group" %}{% else %}{% translate "Student" %}{% endif %}</th>
         <th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Score" %}</th><th scope="col">{% translate "Percentage" %}</th>

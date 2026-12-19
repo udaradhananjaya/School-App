@@ -1,6 +1,7 @@
 from itertools import groupby
 
 from django.contrib.auth.decorators import login_required
+from django.db.models import Exists, OuterRef
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.cache import never_cache
@@ -8,7 +9,8 @@ from django.views.decorators.http import require_safe
 
 from apps.assessments.selectors import visible_assessments
 
-from .selectors import eligible_enrolments, visible_classes, visible_offerings
+from .models import ClassAssignment
+from .selectors import eligible_enrolments, subject_assignments, visible_classes, visible_offerings
 
 
 def class_groups(user):
@@ -22,12 +24,21 @@ def class_groups(user):
 @never_cache
 def dashboard(request):
     groups = dict((school_class.pk, rows) for school_class, rows in class_groups(request.user))
-    classes = list(visible_classes(request.user))
+    primary_assignments = ClassAssignment.objects.filter(
+        user=request.user, active=True, school_class=OuterRef("pk")
+    )
+    classes = sorted(
+        visible_classes(request.user).annotate(is_primary=Exists(primary_assignments)),
+        key=lambda school_class: not school_class.is_primary,
+    )
     return render(
         request,
         "dashboard.html",
         {
             "class_groups": [(row, groups.get(row.pk, [])) for row in classes],
+            "teaching_offering_ids": set(
+                subject_assignments(request.user).values_list("offering_id", flat=True)
+            ),
             "class_count": len(classes),
             "offering_count": sum(len(rows) for rows in groups.values()),
             "draft_count": visible_assessments(request.user).count(),

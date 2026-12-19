@@ -1,5 +1,6 @@
 import json
 from collections import defaultdict
+from uuid import UUID
 
 from django.db.models import F
 from django.utils.translation import get_language, ngettext
@@ -89,6 +90,19 @@ TARGET_TYPES = {
     "draft_saved": "assessment",
 }
 
+STAFF_ASSIGNMENT_FIELDS = (
+    ("classes", "class", _("Primary class assignments")),
+    ("offerings", "offering", _("Subject teaching assignments")),
+)
+
+
+def legacy_assignment_ids(details, field):
+    for value in details.get(field, []):
+        try:
+            yield UUID(str(value))
+        except ValueError:
+            continue
+
 
 def subject_name(subject):
     return subject.name_si if get_language() == "si" else subject.name_en
@@ -110,6 +124,10 @@ def target_names(events):
         if kind and event.entity_id:
             keys[kind].add(event.entity_id)
             schools[event.school_id] = event.school
+        if event.action == "staff_access_saved" and "before" not in event.details:
+            schools[event.school_id] = event.school
+            for field, assignment_kind, _label in STAFF_ASSIGNMENT_FIELDS:
+                keys[assignment_kind].update(legacy_assignment_ids(event.details, field))
 
     queries = {
         "class": (
@@ -221,6 +239,57 @@ def business_summary(event):
     return ""
 
 
+def staff_access_changes(event, labels):
+    before = event.details.get("before")
+    after = event.details.get("after")
+    empty = _("None assigned")
+    language = "si" if get_language() == "si" else "en"
+
+    def assignments(snapshot, field):
+        names = [
+            name[language] if isinstance(name, dict) else name for name in snapshot[field].values()
+        ]
+        return ", ".join(sorted(names)) or empty
+
+    def sign_in(active):
+        return _("Enabled") if active else _("Disabled")
+
+    if before is None or after is None:
+        changes = [_("Previous access was not recorded. Saved access:")]
+        for field, kind, label in STAFF_ASSIGNMENT_FIELDS:
+            names = [
+                str(labels.get((kind, event.school_id, pk), _("Unavailable assignment")))
+                for pk in legacy_assignment_ids(event.details, field)
+            ]
+            changes.append(
+                _("%(field)s: %(value)s")
+                % {"field": label, "value": ", ".join(sorted(names)) or empty}
+            )
+        if "active" in event.details:
+            changes.append(
+                _("Account sign-in: %(value)s") % {"value": sign_in(event.details["active"])}
+            )
+        return changes
+
+    changes = []
+    for field, _kind, label in STAFF_ASSIGNMENT_FIELDS:
+        if before[field].keys() != after[field].keys():
+            changes.append(
+                _("%(field)s: %(before)s → %(after)s")
+                % {
+                    "field": label,
+                    "before": assignments(before, field),
+                    "after": assignments(after, field),
+                }
+            )
+    if before["active"] != after["active"]:
+        changes.append(
+            _("Account sign-in: %(before)s → %(after)s")
+            % {"before": sign_in(before["active"]), "after": sign_in(after["active"])}
+        )
+    return changes or [_("No staff access changes.")]
+
+
 def present_events(events):
     labels = target_names(events)
     for event in events:
@@ -240,6 +309,9 @@ def present_events(events):
             "outcome": outcome,
             "tone": tone,
             "summary": business_summary(event),
+            "changes": staff_access_changes(event, labels)
+            if event.action == "staff_access_saved"
+            else [],
             "raw_details": json.dumps(event.details, ensure_ascii=False, indent=2)
             if event.details
             else "",

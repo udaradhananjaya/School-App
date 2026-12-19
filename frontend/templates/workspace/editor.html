@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n asset_tags %}
 {% block title %}{{ title }} · {% translate "School Management System" %}{% endblock %}
 {% block content %}
 <a href="{{ back_url }}">{% translate "Back" %}</a>
@@ -11,13 +11,32 @@
 {% if saved %}<p class="saved" role="status">{% translate "Changes saved." %}</p>{% endif %}
 {% if transfer_url %}<p><a class="action" href="{{ transfer_url }}">{% translate "Transfer student" %}</a></p>{% endif %}
 {% if read_only %}<p>{% if read_only_reason %}{{ read_only_reason }}{% else %}{% translate "This enrolment is withdrawn." %}{% endif %}</p>{% endif %}
-<form class="panel editor" method="post"{% if class_subject_picker %} data-class-subject-picker{% endif %}>
+<form class="panel card editor" method="post"{% if class_subject_picker %} data-class-subject-picker{% endif %}>
   {% csrf_token %}
-  {{ form.as_div }}
-  {% if not read_only %}<button{% if danger %} class="danger"{% endif %}>{% if submit_label %}{{ submit_label }}{% else %}{% translate "Save changes" %}{% endif %}</button>{% endif %}
+  {% if staff_assignment_editor %}
+    {{ form.non_field_errors }}
+    {% include "workspace/assignment_options.html" with field=form.classes expanded=form.errors only %}
+    {% include "workspace/assignment_options.html" with field=form.offerings expanded=form.errors only %}
+    {% if form.active %}<div>{{ form.active.as_field_group }}</div>{% endif %}
+  {% elif class_offering_editor %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      {% if field.name == "subjects" %}
+        {% include "workspace/assignment_options.html" with field=field expanded=True only %}
+      {% else %}
+        <div>{{ field.as_field_group }}</div>
+      {% endif %}
+    {% endfor %}
+  {% else %}
+    {{ form.as_div }}
+  {% endif %}
+  {% if not read_only %}<button class="{% if danger %}danger{% else %}btn-solid app-primary{% endif %}">{% if submit_label %}{{ submit_label }}{% else %}{% translate "Save changes" %}{% endif %}</button>{% endif %}
 </form>
+{% if staff_assignment_editor or class_offering_editor %}
+  <script src="{% versioned_static 'choice-filters.js' %}" defer></script>
+{% endif %}
 {% if enrolment_history %}
-<section class="panel">
+<section class="panel card">
   <h2>{% translate "Class enrolment history" %}</h2>
   <ul>{% for row in enrolment_history %}
     <li><a href="{% url 'student-edit' row.school_class_id row.id %}">{{ row.school_class.label }} · {{ row.school_class.year.label }}</a></li>
@@ -25,7 +44,7 @@
 </section>
 {% endif %}
 {% if past_activities %}
-<section class="panel">
+<section class="panel card">
   <h2>{% translate "Activities in the original class" %}</h2>
   <ul>{% for activity in past_activities %}
     <li><a href="{% url 'assessment' activity.id %}">{{ activity.title }}</a></li>

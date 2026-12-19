@@ -4,8 +4,8 @@
 <h1>{% translate "Activity log" %}</h1>
 {% url 'activity-log' as clear_url %}
 {% include "workspace/table_filters.html" with hide_sort=True %}
-<section class="panel">
-  <div class="table-scroll"><table>
+<section class="panel card">
+  <div class="table-scroll"><table class="table">
     <thead><tr>
       <th scope="col">{% translate "Time" %}</th>
       <th scope="col">{% translate "Actor" %}</th>
@@ -24,6 +24,7 @@
         <td>{{ row.action }}
           {% if row.target %}<small class="audit-secondary">{{ row.target }}</small>{% endif %}
           {% if row.summary %}<small class="audit-secondary">{{ row.summary }}</small>{% endif %}
+          {% for change in row.changes %}<small class="audit-secondary">{{ change }}</small>{% endfor %}
         </td>
         <td><span class="audit-outcome audit-{{ row.tone }}">{{ row.outcome }}</span></td>
         <td>

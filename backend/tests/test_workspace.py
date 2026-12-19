@@ -46,9 +46,61 @@ class WorkspaceTests(TestCase):
     def setUp(self):
         self.client.force_login(self.principal)
 
+    def test_dashboard_identifies_only_the_viewers_active_primary_classes(self):
+        primary_classes = [
+            SchoolClass.objects.create(
+                year=self.school_class.year,
+                grade=self.school_class.grade,
+                section=section,
+                medium=self.school_class.medium,
+            )
+            for section in ("B", "C")
+        ]
+        for school_class in primary_classes:
+            ClassAssignment.objects.create(user=self.teacher, school_class=school_class)
+        ClassAssignment.objects.create(
+            user=self.teacher, school_class=self.school_class, active=False
+        )
+        assigned = Offering.objects.create(
+            school_class=primary_classes[0], subject=self.offering.subject
+        )
+        SubjectAssignment.objects.create(user=self.teacher, offering=assigned)
+        subject = Subject.objects.create(
+            school=self.school, code="synthetic-art", name_en="Art", name_si="චිත්‍ර"
+        )
+        Offering.objects.create(school_class=primary_classes[0], subject=subject)
+
+        self.client.force_login(self.teacher)
+        response = self.client.get(reverse("dashboard"))
+        self.assertContains(response, ">Primary class</span>", count=2)
+        self.assertContains(response, ">You teach</span>", count=1)
+        self.assertContains(response, "Art")
+        groups = response.context["class_groups"]
+        self.assertEqual(
+            [(school_class.pk, school_class.is_primary) for school_class, _ in groups],
+            [(school_class.pk, True) for school_class in primary_classes]
+            + [(self.school_class.pk, False)],
+        )
+
+        self.client.force_login(self.principal)
+        self.assertNotContains(self.client.get(reverse("dashboard")), ">Primary class</span>")
+
+    def test_class_detail_shows_teacher_assignments_only_to_school_principals(self):
+        ClassAssignment.objects.create(user=self.teacher, school_class=self.school_class)
+        url = reverse("class-detail", args=[self.school_class.pk])
+        response = self.client.get(url)
+        self.assertContains(response, "Primary class teacher")
+        self.assertEqual(response.context["primary_assignment"].user, self.teacher)
+        self.assertEqual(
+            [assignment.user for assignment in response.context["offerings"][0].active_teachers],
+            [self.teacher],
+        )
+        self.client.force_login(self.teacher)
+        self.assertNotContains(self.client.get(url), "Primary class teacher")
+
     def test_dashboard_navigation_and_profile_do_not_change_security_fields(self):
         response = self.client.get(reverse("dashboard"))
-        self.assertContains(response, 'aria-current="page">Dashboard')
+        self.assertContains(response, f'href="{reverse("dashboard")}" aria-current="page"')
         self.assertContains(response, reverse("class-detail", args=[self.school_class.pk]))
         self.assertContains(response, reverse("users"))
         self.assertNotContains(response, "data-theme-toggle")
@@ -523,6 +575,25 @@ class WorkspaceTests(TestCase):
         self.assertEqual(
             AuditEvent.objects.filter(entity_id=teacher.pk, action="staff_access_saved").count(), 2
         )
+        log = self.client.get(reverse("activity-log"))
+        self.assertContains(log, "Primary class assignments: None assigned → 6A · 2027")
+        self.assertContains(
+            log, "Subject teaching assignments: None assigned → Mathematics · 6A · 2027"
+        )
+        self.assertContains(log, "Account sign-in: Enabled → Disabled")
+
+    def test_legacy_staff_access_log_shows_saved_access_without_guessing_previous_state(self):
+        AuditEvent.objects.create(
+            actor=self.principal,
+            school=self.school,
+            action="staff_access_saved",
+            entity_id=self.teacher.pk,
+            details={"active": True, "classes": [str(self.school_class.pk)], "offerings": []},
+        )
+        log = self.client.get(reverse("activity-log"))
+        self.assertContains(log, "Previous access was not recorded.")
+        self.assertContains(log, "Primary class assignments: 6A · 2027")
+        self.assertContains(log, "Account sign-in: Enabled")
 
     def test_admin_cannot_globally_disable_a_staff_member_of_another_school(self):
         SchoolRole.objects.create(

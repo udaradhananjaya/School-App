@@ -2,10 +2,17 @@
   "name": "school-management-system-styles",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i ./styles/workspace.css -o ./static/workspace.css --minify"
+    "build": "npm run build:bootstrap && npm run build:workspace",
+    "build:bootstrap": "sass --load-path=node_modules --style=compressed --no-source-map styles/bootstrap.scss static/bootstrap.css && postcss static/bootstrap.css --replace --no-map",
+    "build:workspace": "tailwindcss -i ./styles/workspace.css -o ./static/workspace.css --minify"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",
+    "autoprefixer": "10.7.1",
+    "bootstrap": "6.0.0-alpha.2",
+    "postcss": "8.5.35",
+    "postcss-cli": "12.0.0",
+    "sass": "1.109.0",
     "tailwindcss": "4.3.5"
   }
 }

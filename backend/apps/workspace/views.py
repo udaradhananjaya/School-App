@@ -12,7 +12,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods, require_safe
 
-from apps.academics.models import Subject
+from apps.academics.models import ClassAssignment, Subject, SubjectAssignment
 from apps.academics.selectors import principal_schools, visible_classes, visible_offerings
 from apps.accounts.models import User
 from apps.assessments.selectors import visible_assessments
@@ -196,16 +196,33 @@ def classes(request):
 def class_detail(request, class_id):
     school_class = get_object_or_404(visible_classes(request.user), pk=class_id)
     can_roster = visible_classes(request.user, roster=True).filter(pk=class_id).exists()
+    can_edit = principal_schools(request.user).filter(pk=school_class.year.school_id).exists()
+    offerings = visible_offerings(request.user).filter(school_class=school_class)
+    primary_assignment = None
+    if can_edit:
+        primary_assignment = (
+            ClassAssignment.objects.filter(school_class=school_class, active=True)
+            .select_related("user")
+            .first()
+        )
+        offerings = offerings.prefetch_related(
+            Prefetch(
+                "subjectassignment_set",
+                queryset=SubjectAssignment.objects.filter(active=True)
+                .select_related("user")
+                .order_by("user__first_name", "user__last_name", "user__username"),
+                to_attr="active_teachers",
+            )
+        )
     return render(
         request,
         "workspace/class_detail.html",
         {
             "school_class": school_class,
-            "offerings": visible_offerings(request.user).filter(school_class=school_class),
+            "offerings": offerings,
             "can_roster": can_roster,
-            "can_edit": principal_schools(request.user)
-            .filter(pk=school_class.year.school_id)
-            .exists(),
+            "can_edit": can_edit,
+            "primary_assignment": primary_assignment,
             "students": enrolments_for(
                 visible_classes(request.user, roster=True).filter(pk=class_id)
             ),
@@ -232,6 +249,7 @@ def class_edit(request, school_id, class_id=None):
         lambda: services.save_class(request.user, school, form),
         lambda obj: saved_redirect("class-edit", school.pk, obj.pk),
         note=school.name,
+        extra={"class_offering_editor": True},
     )
 
 
@@ -635,4 +653,5 @@ def user_edit(request, school_id, user_id):
         lambda: services.save_staff(request.user, school, user, form.cleaned_data),
         lambda obj: saved_redirect("user-edit", school.pk, obj.pk),
         note=user.get_username(),
+        extra={"staff_assignment_editor": True},
     )

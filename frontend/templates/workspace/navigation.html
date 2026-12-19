@@ -3,15 +3,15 @@
 <aside class="sidebar">
   <nav aria-label="{% translate 'Main navigation' %}">
     <p class="sidebar-heading">{% translate "Workspace" %}</p>
-    <a href="{% url 'dashboard' %}" {% if route == "dashboard" %}aria-current="page"{% endif %}>{% translate "Dashboard" %}</a>
-    <a href="{% url 'classes' %}" {% if route == "classes" or route == "class-detail" or route == "class-edit" or route == "class-create" or route == "offering" %}aria-current="page"{% endif %}>{% translate "Classes" %}</a>
-    <a href="{% url 'subjects' %}" {% if route == "subjects" or route == "subject-edit" or route == "subject-create" %}aria-current="page"{% endif %}>{% translate "Subjects" %}</a>
-    {% if show_student_management %}<a href="{% url 'students' %}" {% if route == "students" or route == "student-edit" or route == "student-create" %}aria-current="page"{% endif %}>{% translate "Students" %}</a>{% endif %}
-    <a href="{% url 'preferences' %}" {% if route == "preferences" %}aria-current="page"{% endif %}>{% translate "Settings" %}</a>
+    <a href="{% url 'dashboard' %}" {% if route == "dashboard" %}aria-current="page"{% endif %}>{% include "workspace/icon.html" with icon="dashboard" only %}{% translate "Dashboard" %}</a>
+    <a href="{% url 'classes' %}" {% if route == "classes" or route == "class-detail" or route == "class-edit" or route == "class-create" or route == "offering" %}aria-current="page"{% endif %}>{% include "workspace/icon.html" with icon="classes" only %}{% translate "Classes" %}</a>
+    <a href="{% url 'subjects' %}" {% if route == "subjects" or route == "subject-edit" or route == "subject-create" %}aria-current="page"{% endif %}>{% include "workspace/icon.html" with icon="subjects" only %}{% translate "Subjects" %}</a>
+    {% if show_student_management %}<a href="{% url 'students' %}" {% if route == "students" or route == "student-edit" or route == "student-create" %}aria-current="page"{% endif %}>{% include "workspace/icon.html" with icon="students" only %}{% translate "Students" %}</a>{% endif %}
+    <a href="{% url 'preferences' %}" {% if route == "preferences" %}aria-current="page"{% endif %}>{% include "workspace/icon.html" with icon="settings" only %}{% translate "Settings" %}</a>
     {% if show_user_management %}
       <p class="sidebar-heading sidebar-heading-next">{% translate "Administration" %}</p>
-      <a href="{% url 'users' %}" {% if route == "users" or route == "user-edit" or route == "user-create" or route == "user-detail" or route == "user-delete" %}aria-current="page"{% endif %}>{% translate "Users" %}</a>
-      <a href="{% url 'activity-log' %}" {% if route == "activity-log" %}aria-current="page"{% endif %}>{% translate "Activity log" %}</a>
+      <a href="{% url 'users' %}" {% if route == "users" or route == "user-edit" or route == "user-create" or route == "user-detail" or route == "user-delete" %}aria-current="page"{% endif %}>{% include "workspace/icon.html" with icon="users" only %}{% translate "Users" %}</a>
+      <a href="{% url 'activity-log' %}" {% if route == "activity-log" %}aria-current="page"{% endif %}>{% include "workspace/icon.html" with icon="activity-log" only %}{% translate "Activity log" %}</a>
     {% endif %}
   </nav>
 </aside>

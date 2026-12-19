@@ -2,7 +2,7 @@
 {% load i18n %}
 {% block body_class %}login-layout{% endblock %}
 {% block content %}
-<section class="login rounded-2xl bg-app-surface p-5 sm:p-8">
+<section class="login card rounded-2xl bg-app-surface p-5 sm:p-8">
   <h1 class="login-title">{% translate "Staff sign in" %}</h1>
   <form method="post">
     {% csrf_token %}
@@ -12,7 +12,7 @@
     <p><label class="mb-1.5 text-sm font-semibold" for="{{ form.password.id_for_label }}">{% translate "Password" %}</label>
       {{ form.password }}{{ form.password.errors }}</p>
     <input type="hidden" name="next" value="{{ next }}">
-    <button class="w-full font-semibold">{% translate "Sign in" %}</button>
+    <button class="btn-solid app-primary w-full font-semibold">{% translate "Sign in" %}</button>
   </form>
 </section>
 {% endblock %}

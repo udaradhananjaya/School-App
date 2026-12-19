@@ -2,6 +2,14 @@
 
 ## Unreleased — Phase 1
 
+- Add self-hosted Bootstrap styles for cards, tables, badges, and primary actions while preserving the existing themes and form behavior.
+- Filter staff assignment and class subject checklists as you type without clearing selections.
+- Mark the subjects a teacher teaches in their primary class and show teacher assignments on principal class detail pages.
+- Collapse long staff assignment lists and principal dashboard subject lists by default.
+- Add an expanded local synthetic school fixture and remove the banner from the shared page layout.
+- Show readable before-and-after staff access changes in the activity log.
+- Label a teacher's active primary classes and show them first on the dashboard.
+- Add icons to all sidebar links and reuse the class and subject icons on dashboard cards.
 - Add a pull-based pilot release workflow with preflight tests, migration backups, and checks on both HTTPS routes.
 - Add optional LAN HTTPS access to the same synthetic pilot database, without changing Tailscale access.
 - Add a separate synthetic-data pilot stack with PostgreSQL, Gunicorn, HTTPS session settings and a Tailscale identity allowlist in front of Django sign-in.

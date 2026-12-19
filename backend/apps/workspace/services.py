@@ -268,6 +268,18 @@ def create_staff(actor, school, form):
     return user
 
 
+def staff_access_snapshot(user, classes, offerings):
+    class_labels = {str(row.pk): f"{row.label} · {row.year.label}" for row in classes}
+    subject_labels = {
+        str(row.pk): {
+            "en": f"{row.subject.name_en} · {row.school_class.label} · {row.school_class.year.label}",
+            "si": f"{row.subject.name_si} · {row.school_class.label} · {row.school_class.year.label}",
+        }
+        for row in offerings
+    }
+    return {"active": user.is_active, "classes": class_labels, "offerings": subject_labels}
+
+
 def save_staff(actor, school, user, values):
     user = User.objects.select_for_update().filter(pk=user.pk).first()
     if (
@@ -292,6 +304,20 @@ def save_staff(actor, school, user, values):
             .exists()
         ):
             raise ValidationError(_("A selected class already has a primary teacher."))
+    current_offerings = SubjectAssignment.objects.filter(
+        user=user,
+        offering__school_class__year__school=school,
+        offering__subject__school=school,
+    )
+    before = staff_access_snapshot(
+        user,
+        SchoolClass.objects.filter(
+            pk__in=current_classes.filter(active=True).values("school_class_id")
+        ).select_related("year", "grade"),
+        Offering.objects.filter(
+            pk__in=current_offerings.filter(active=True).values("offering_id")
+        ).select_related("subject", "school_class__year", "school_class__grade"),
+    )
     current_classes.filter(active=True).exclude(school_class__in=classes).update(active=False)
     for school_class in classes:
         if not current_classes.filter(school_class=school_class, active=True).exists():
@@ -312,10 +338,6 @@ def save_staff(actor, school, user, values):
         actor,
         user,
         "staff_access_saved",
-        {
-            "active": user.is_active,
-            "classes": [str(row.pk) for row in classes],
-            "offerings": [str(row.pk) for row in offerings],
-        },
+        {"before": before, "after": staff_access_snapshot(user, classes, offerings)},
     )
     return user

@@ -5,6 +5,6 @@
     <input type="hidden" name="direction" value="{{ direction }}">
   {% endif %}
   {% for field in filters %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
-  <button>{% translate "Search" %}</button>
+  <button class="btn-solid app-primary">{% translate "Search" %}</button>
   <a href="{{ clear_url }}">{% translate "Clear filters" %}</a>
 </form>
