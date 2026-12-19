@@ -50,6 +50,7 @@
     {% include "workspace/navigation.html" %}
   {% endif %}
   <main id="main">
+    {% block page_background %}{% endblock %}
     {% block content %}{% endblock %}
   </main>
   </div>

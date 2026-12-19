@@ -2,6 +2,8 @@
 
 ## Unreleased — Phase 1
 
+- Keep checked staff assignments at the top of both assignment lists.
+- Add a subtle constellation background to sign-in and the dashboard, with account accents and reduced-motion support.
 - Add self-hosted Bootstrap styles for cards, tables, badges, and primary actions while preserving the existing themes and form behavior.
 - Filter staff assignment and class subject checklists as you type without clearing selections.
 - Mark the subjects a teacher teaches in their primary class and show teacher assignments on principal class detail pages.

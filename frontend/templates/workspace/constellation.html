@@ -1,0 +1,3 @@
+{% load asset_tags %}
+<canvas class="constellation" aria-hidden="true"{% if multicolour %} data-multicolour{% endif %}></canvas>
+<script src="{% versioned_static 'constellation.js' %}" defer></script>

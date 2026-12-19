@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block body_class %}login-layout{% endblock %}
+{% block page_background %}{% include "workspace/constellation.html" with multicolour=True %}{% endblock %}
 {% block content %}
 <section class="login card rounded-2xl bg-app-surface p-5 sm:p-8">
   <h1 class="login-title">{% translate "Staff sign in" %}</h1>

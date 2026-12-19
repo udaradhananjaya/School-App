@@ -15,8 +15,8 @@
   {% csrf_token %}
   {% if staff_assignment_editor %}
     {{ form.non_field_errors }}
-    {% include "workspace/assignment_options.html" with field=form.classes expanded=form.errors only %}
-    {% include "workspace/assignment_options.html" with field=form.offerings expanded=form.errors only %}
+    {% include "workspace/assignment_options.html" with field=form.classes expanded=form.errors selected_first=True only %}
+    {% include "workspace/assignment_options.html" with field=form.offerings expanded=form.errors selected_first=True only %}
     {% if form.active %}<div>{{ form.active.as_field_group }}</div>{% endif %}
   {% elif class_offering_editor %}
     {{ form.non_field_errors }}

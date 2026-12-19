@@ -1,5 +1,5 @@
 {% load i18n %}
-<details class="assignment-options" data-filter-choices{% if expanded %} open{% endif %}>
+<details class="assignment-options" data-filter-choices{% if selected_first %} data-selected-first{% endif %}{% if expanded %} open{% endif %}>
   <summary id="{{ field.auto_id }}_heading">{{ field.label }}</summary>
   {{ field.errors }}
   {% if field.help_text %}<p id="{{ field.auto_id }}_helptext" class="assignment-filter muted">{{ field.help_text }}</p>{% endif %}

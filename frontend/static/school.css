@@ -73,6 +73,11 @@ a { color: var(--accent); text-underline-offset: .19em; }
 .skip:focus { top: .5rem; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 main { padding-block: 1.5rem 4rem; }
+main:has(> .constellation) { position: relative; isolation: isolate; }
+.constellation {
+  position: absolute; z-index: -1; inset-block-start: 0; inset-inline: 0;
+  inline-size: 100%; block-size: min(100%, 100svh); pointer-events: none;
+}
 h1, h2 { line-height: 1.2; margin-block: .4em; overflow-wrap: anywhere; }
 h1 { font-size: clamp(1.8rem, 5vw, 2.7rem); }
 h2 { font-size: 1.35rem; }
@@ -88,11 +93,12 @@ h2 { font-size: 1.35rem; }
 }
 .login-layout { min-height: 100svh; display: flex; flex-direction: column; }
 .login-layout > .wrap { flex: 1; display: grid; }
+.login-layout > .wrap:has(.constellation) { width: 100%; }
 .login-layout main {
   display: grid;
   align-content: center;
   justify-items: center;
-  padding-block: 1.5rem;
+  padding: 1.5rem 1rem;
 }
 .login {
   width: min(100%, 28rem); margin-block: 0;

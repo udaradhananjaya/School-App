@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load i18n %}
+{% block page_background %}{% include "workspace/constellation.html" %}{% endblock %}
 {% block content %}
 <h1 class="page-title">{% translate "Dashboard" %}</h1>
 {% firstof user.first_name user.get_username as welcome_name %}
